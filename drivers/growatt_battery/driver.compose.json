@@ -1,0 +1,79 @@
+{
+  "name": {
+    "en": "Growatt home battery",
+    "nl": "Growatt thuisbatterij"
+  },
+  "class": "battery",
+  "capabilities": [
+    "measure_power",
+    "measure_battery",
+    "meter_power.charged",
+    "meter_power.discharged",
+    "measure_temperature",
+    "measure_voltage"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "decimals": 0,
+      "title": {
+        "en": "Battery power (+ charge / − discharge)",
+        "nl": "Batterijvermogen (+ laden / − ontladen)"
+      }
+    },
+    "meter_power.charged": {
+      "decimals": 1,
+      "title": {
+        "en": "Total charged",
+        "nl": "Totaal geladen"
+      }
+    },
+    "meter_power.discharged": {
+      "decimals": 1,
+      "title": {
+        "en": "Total discharged",
+        "nl": "Totaal ontladen"
+      }
+    },
+    "measure_temperature": {
+      "title": {
+        "en": "Battery temperature",
+        "nl": "Batterijtemperatuur"
+      }
+    },
+    "measure_voltage": {
+      "decimals": 1,
+      "title": {
+        "en": "Battery voltage",
+        "nl": "Batterijspanning"
+      }
+    }
+  },
+  "energy": {
+    "homeBattery": true,
+    "meterPowerImportedCapability": "meter_power.charged",
+    "meterPowerExportedCapability": "meter_power.discharged"
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

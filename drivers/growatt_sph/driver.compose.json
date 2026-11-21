@@ -1,0 +1,551 @@
+{
+  "name": {
+    "en": "Growatt SPH + battery",
+    "nl": "Growatt SPH + batterij"
+  },
+  "class": "solarpanel",
+  "energy": {
+    "batteries": [
+      "OTHER"
+    ],
+    "meterPowerExportedCapability": "meter_power.pv_total"
+  },
+  "capabilities": [
+    "growatt_onoff",
+    "measure_power",
+    "measure_power.input",
+    "measure_power.gridoutput",
+    "measure_power.pv1input",
+    "measure_power.pv2input",
+    "measure_current.phase1",
+    "measure_current.phase2",
+    "measure_current.phase3",
+    "measure_temperature.invertor",
+    "measure_temperature.battery",
+    "meter_power",
+    "meter_power.daily",
+    "meter_power.pv1TodayEnergy",
+    "meter_power.pv1TotalEnergy",
+    "meter_power.pv2TodayEnergy",
+    "meter_power.pv2TotalEnergy",
+    "battery",
+    "measure_battery",
+    "batterysoh",
+    "measure_power.batt_charge",
+    "measure_power.batt_discharge",
+    "batterystatus",
+    "batterycycles",
+    "measure_voltage.meter",
+    "measure_voltage.battery",
+    "exportlimitenabled",
+    "exportlimitpowerrate",
+    "priority",
+    "measure_power.houseload",
+    "measure_power.import",
+    "measure_power.export",
+    "meter_power.today_grid_import",
+    "meter_power.today_grid_export",
+    "meter_power.today_batt_output",
+    "meter_power.today_batt_input",
+    "meter_power.today_load",
+    "batterymaxsoc",
+    "batteryminsoc",
+    "batteryminsoclf",
+    "gfdischargerate",
+    "bfchargerate",
+    "gridfirst1",
+    "gridfirst2",
+    "gridfirst3",
+    "battfirst1",
+    "battfirst2",
+    "battfirst3",
+    "battacchargeswitch",
+    "measure_power.grid_net",
+    "measure_power.battery_net",
+    "inverter_clock",
+    "eps_active",
+    "eps_mode",
+    "measure_power.eps",
+    "eps_load",
+    "measure_frequency.eps",
+    "measure_power.eps_l1",
+    "measure_power.eps_l2",
+    "measure_power.eps_l3",
+    "measure_voltage.eps",
+    "measure_voltage.eps_l2",
+    "measure_voltage.eps_l3",
+    "measure_current.eps",
+    "measure_current.eps_l2",
+    "measure_current.eps_l3",
+    "measure_power.ac_output",
+    "meter_power.pv_total"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "decimals": 0,
+      "title": {
+        "en": "Solar power (Homey Energy)",
+        "nl": "Zonne-energie (Homey Energy)"
+      }
+    },
+    "measure_power.input": {
+      "decimals": 0,
+      "title": {
+        "en": "Solar input",
+        "de": "Solarer Eingang"
+      }
+    },
+    "measure_power.pv1input": {
+      "decimals": 0,
+      "title": {
+        "en": "PV1 input",
+        "de": "PV-Strang 1 Eingang"
+      }
+    },
+    "measure_power.pv2input": {
+      "decimals": 0,
+      "title": {
+        "en": "PV2 input",
+        "de": "PV-Strang 2 Eingang"
+      }
+    },
+    "measure_power.gridoutput": {
+      "decimals": 0,
+      "title": {
+        "en": "Grid output",
+        "de": "Netzexport"
+      }
+    },
+    "measure_current.phase1": {
+      "title": {
+        "en": "AC Current phase1",
+        "de": "AC-Strom Phase 1"
+      }
+    },
+    "measure_current.phase2": {
+      "title": {
+        "en": "AC Current phase2",
+        "de": "AC-Strom Phase 2"
+      }
+    },
+    "measure_current.phase3": {
+      "title": {
+        "en": "AC Current phase3",
+        "de": "AC-Strom Phase 3"
+      }
+    },
+    "measure_temperature.invertor": {
+      "title": {
+        "en": "Heatsink temperature",
+        "nl": "Heatsink temperatuur",
+        "de": "Kühlkörpertemperatur"
+      },
+      "decimals": 2
+    },
+    "measure_temperature.battery": {
+      "title": {
+        "en": "Battery temperature",
+        "de": "Batterietemperatur"
+      },
+      "decimals": 2
+    },
+    "meter_power": {
+      "title": {
+        "en": "Total Yield",
+        "nl": "Totale opbrengst",
+        "de": "Gesamtertrag"
+      },
+      "decimals": 1
+    },
+    "meter_power.pv1TotalEnergy": {
+      "title": {
+        "en": "Total PV1 Yield",
+        "nl": "Totale PV1 opbrengst",
+        "de": "Gesamtertrag PV-Strang 1"
+      },
+      "decimals": 1
+    },
+    "meter_power.pv2TotalEnergy": {
+      "title": {
+        "en": "Total PV2 Yield",
+        "nl": "Totale PV2 opbrengst",
+        "de": "Gesamtertrag PV-Strang 2"
+      },
+      "decimals": 1
+    },
+    "meter_power.daily": {
+      "title": {
+        "en": "Total Day Yield",
+        "nl": "Totale dag opbrengst",
+        "de": "Tagesgesamtertrag"
+      },
+      "decimals": 1,
+      "icon": "/assets/total_yield.svg"
+    },
+    "meter_power.pv1TodayEnergy": {
+      "title": {
+        "en": "Total PV1 Day Yield",
+        "nl": "Totale PV1 dag opbrengst",
+        "de": "Tagesgesamtertrag PV-Strang 1"
+      },
+      "decimals": 1,
+      "icon": "/assets/total_yield.svg"
+    },
+    "meter_power.pv2TodayEnergy": {
+      "title": {
+        "en": "Total PV2 Day Yield",
+        "nl": "Totale PV2 dag opbrengst",
+        "de": "Tagesgesamtertrag PV-Strang 2"
+      },
+      "decimals": 1,
+      "icon": "/assets/total_yield.svg"
+    },
+    "measure_power.batt_discharge": {
+      "decimals": 0,
+      "title": {
+        "en": "Battery Power discharge",
+        "de": "Batterieentladeleistung"
+      }
+    },
+    "measure_power.batt_charge": {
+      "decimals": 0,
+      "title": {
+        "en": "Battery Power charge",
+        "de": "Batterieladeleistung"
+      }
+    },
+    "measure_power.houseload": {
+      "decimals": 1,
+      "title": {
+        "en": "House load",
+        "de": "Hauslast"
+      }
+    },
+    "measure_power.import": {
+      "decimals": 1,
+      "title": {
+        "en": "Imported from grid"
+      }
+    },
+    "measure_power.export": {
+      "decimals": 1,
+      "title": {
+        "en": "Exported to grid"
+      }
+    },
+    "measure_voltage.meter": {
+      "title": {
+        "en": "Meter AC Voltage",
+        "de": "Zähler AC-Spannung"
+      }
+    },
+    "measure_voltage.battery": {
+      "title": {
+        "en": "Battery Voltage",
+        "de": "Batteriespannung"
+      }
+    },
+    "meter_power.today_grid_import": {
+      "title": {
+        "en": "Grid Import Day Yield",
+        "de": "Netztagesimport"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 1,
+      "icon": "/assets/total_yield.svg"
+    },
+    "meter_power.today_grid_export": {
+      "title": {
+        "en": "Grid Export Day Yield",
+        "de": "Netztagesexport"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 1,
+      "icon": "/assets/total_yield.svg"
+    },
+    "meter_power.today_batt_output": {
+      "title": {
+        "en": "Battery Output Day Yield",
+        "de": "Tagesgesamtentladung der Batterie"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 1,
+      "icon": "/assets/total_yield.svg"
+    },
+    "meter_power.today_batt_input": {
+      "title": {
+        "en": "Battery Input Day Yield",
+        "de": "Tagesgesamtladung der Batterie"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 1,
+      "icon": "/assets/total_yield.svg"
+    },
+    "meter_power.today_load": {
+      "title": {
+        "en": "Load Day Yield",
+        "de": "Tagesgesamtverbrauch"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 1,
+      "icon": "/assets/total_yield.svg"
+    },
+    "measure_power.eps": {
+      "decimals": 0,
+      "title": {
+        "en": "EPS power (total)",
+        "nl": "EPS-vermogen (totaal)"
+      }
+    },
+    "measure_voltage.eps": {
+      "decimals": 1,
+      "title": {
+        "en": "EPS voltage L1",
+        "nl": "EPS-spanning L1"
+      }
+    },
+    "measure_current.eps": {
+      "decimals": 1,
+      "title": {
+        "en": "EPS current L1",
+        "nl": "EPS-stroom L1"
+      }
+    },
+    "measure_frequency.eps": {
+      "decimals": 2,
+      "title": {
+        "en": "EPS frequency",
+        "nl": "EPS-frequentie"
+      }
+    },
+    "measure_power.eps_l1": {
+      "decimals": 0,
+      "title": {
+        "en": "EPS power L1",
+        "nl": "EPS-vermogen L1"
+      }
+    },
+    "measure_power.eps_l2": {
+      "decimals": 0,
+      "title": {
+        "en": "EPS power L2",
+        "nl": "EPS-vermogen L2"
+      }
+    },
+    "measure_power.eps_l3": {
+      "decimals": 0,
+      "title": {
+        "en": "EPS power L3",
+        "nl": "EPS-vermogen L3"
+      }
+    },
+    "measure_voltage.eps_l2": {
+      "decimals": 1,
+      "title": {
+        "en": "EPS voltage L2",
+        "nl": "EPS-spanning L2"
+      }
+    },
+    "measure_voltage.eps_l3": {
+      "decimals": 1,
+      "title": {
+        "en": "EPS voltage L3",
+        "nl": "EPS-spanning L3"
+      }
+    },
+    "measure_current.eps_l2": {
+      "decimals": 1,
+      "title": {
+        "en": "EPS current L2",
+        "nl": "EPS-stroom L2"
+      }
+    },
+    "measure_current.eps_l3": {
+      "decimals": 1,
+      "title": {
+        "en": "EPS current L3",
+        "nl": "EPS-stroom L3"
+      }
+    },
+    "measure_power.grid_net": {
+      "decimals": 0,
+      "title": {
+        "en": "Grid (+ import / − export)",
+        "nl": "Net (+ afname / − teruglevering)"
+      }
+    },
+    "measure_power.battery_net": {
+      "decimals": 0,
+      "title": {
+        "en": "Battery (+ charge / − discharge)",
+        "nl": "Batterij (+ laden / − ontladen)"
+      }
+    },
+    "measure_power.ac_output": {
+      "decimals": 0,
+      "title": {
+        "en": "Inverter AC output",
+        "nl": "AC-uitgang omvormer"
+      }
+    },
+    "meter_power.pv_total": {
+      "decimals": 1,
+      "title": {
+        "en": "Total PV yield",
+        "nl": "Totale PV-opbrengst"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png"
+  },
+  "pair": [
+    {
+      "id": "start"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Inverter settings",
+        "de": "Wechselrichtereinstellungen"
+      },
+      "children": [
+        {
+          "id": "address",
+          "type": "text",
+          "value": "0.0.0.0",
+          "label": {
+            "en": "IP Address",
+            "de": "IP-Adresse"
+          }
+        },
+        {
+          "id": "port",
+          "type": "number",
+          "value": 1502,
+          "step": 1,
+          "label": {
+            "en": "Port",
+            "de": "Port"
+          }
+        },
+        {
+          "id": "maxpeakpower",
+          "type": "number",
+          "value": 0,
+          "step": 1,
+          "label": {
+            "en": "Max peak power in W"
+          }
+        },
+        {
+          "id": "id",
+          "type": "number",
+          "value": 1,
+          "step": 1,
+          "attr": {
+            "min": 0,
+            "max": 50
+          },
+          "label": {
+            "en": "Inverter ID",
+            "nl": "Inverter ID",
+            "de": "Wechselrichter-ID"
+          }
+        },
+        {
+          "id": "pollinginterval",
+          "type": "number",
+          "value": 60,
+          "min": 10,
+          "label": {
+            "en": "Polling interval"
+          }
+        },
+        {
+          "id": "three_phase",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Three-phase model (TL3)",
+            "nl": "Driefasenmodel (TL3)"
+          },
+          "hint": {
+            "en": "Also read EPS L2 and L3 and show the total EPS power.",
+            "nl": "Lees ook EPS L2 en L3 uit en toon het totale EPS-vermogen."
+          }
+        },
+        {
+          "id": "solar_power_source",
+          "type": "dropdown",
+          "value": "pv",
+          "label": {
+            "en": "Solar power in Homey Energy",
+            "nl": "Zonne-energie in Homey Energy"
+          },
+          "hint": {
+            "en": "PV input avoids double counting when the 'Growatt home battery' device is added. AC output is the original behaviour (includes battery discharge).",
+            "nl": "PV-opbrengst voorkomt dubbeltelling als je het apparaat 'Growatt thuisbatterij' toevoegt. AC-uitgang is het oorspronkelijke gedrag (inclusief batterijontlading)."
+          },
+          "values": [
+            {
+              "id": "pv",
+              "label": {
+                "en": "PV input (recommended)",
+                "nl": "PV-opbrengst (aanbevolen)"
+              }
+            },
+            {
+              "id": "ac",
+              "label": {
+                "en": "Inverter AC output (original)",
+                "nl": "AC-uitgang omvormer (origineel)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Extra registers (read only)",
+        "nl": "Extra registers (alleen lezen)"
+      },
+      "children": [
+        {
+          "id": "custom_registers",
+          "type": "textarea",
+          "value": "# naam ; input|holding ; adres ; type ; factor ; eenheid\n# Voorbeeld:\n# EPS power factor ; input ; 1081 ; UINT16 ; 0.1 ;\n",
+          "label": {
+            "en": "Extra registers",
+            "nl": "Extra registers"
+          },
+          "hint": {
+            "en": "One register per line: name ; input|holding ; address ; type (UINT16, INT16, UINT32, INT32) ; factor (e.g. 0.1) ; unit. Lines starting with # are ignored. Each register becomes a value on the device that you can use in flows.",
+            "nl": "Eén register per regel: naam ; input|holding ; adres ; type (UINT16, INT16, UINT32, INT32) ; factor (bv. 0.1) ; eenheid. Regels die met # beginnen worden genegeerd. Elk register wordt een waarde op het apparaat die je in flows kunt gebruiken."
+          }
+        }
+      ]
+    }
+  ]
+}

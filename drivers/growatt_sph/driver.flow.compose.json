@@ -1,0 +1,973 @@
+{
+  "actions": [
+    {
+      "id": "grid_first_for_interval_with_percentage",
+      "title": {
+        "en": "Set Grid First for the next xxx hour quarters with discharge rate xxx and SoC xxx",
+        "nl": "Stel Grid First in voor de volgende xxx kwarturen met ontlaadsnelheid xxx en SoC xxx",
+        "de": "Setze Netz Zuerst für die nächsten xxx Viertelstunden mit EntLade-Rate xxx und SoC xxx"
+      },
+      "titleFormatted": {
+        "en": "Set Grid First for the next [[hours]] hours at discharge rate [[percentage]] and min SoC [[soc]]",
+        "nl": "Stel Grid First in voor de volgende [[hours]] uren met ontlaadsnelheid [[percentage]] en min SoC [[soc]]",
+        "de": "Setze Netz Zuerst für die nächsten [[hours]] Stunden mit EntLade-Rate [[percentage]] und min SoC [[soc]]"
+      },
+      "args": [
+        {
+          "type": "range",
+          "name": "hours",
+          "title": {
+            "en": "Hours",
+            "nl": "Uren",
+            "de": "Stunden"
+          },
+          "min": 0.25,
+          "max": 24,
+          "step": 0.25,
+          "labelDecimals": 2,
+          "label": " "
+        },
+        {
+          "type": "range",
+          "name": "percentage",
+          "title": {
+            "en": "Discharge Rate(%)",
+            "nl": "Ontlaadsnelheid(%)",
+            "de": "EntLade-Rate(%)"
+          },
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "label": "%"
+        },
+        {
+          "type": "range",
+          "name": "soc",
+          "title": {
+            "en": "Minimum SoC(%)",
+            "nl": "Minimale SoC(%)",
+            "de": "Min SoC(%)"
+          },
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "label": "%"
+        }
+      ]
+    },
+    {
+      "id": "batt_first_for_interval_with_percentage",
+      "title": {
+        "en": "Set Battery First for the next xxx hours with charge rate xxx and SoC xxx",
+        "nl": "Stel Batterij Eerst in voor de volgende xxx uren met laadsnelheid xxx en SoC xxx",
+        "de": "Setze Batterie Zuerst für die nächsten xxx Stunden mit Lade-Rate xxx und SoC xxx"
+      },
+      "titleFormatted": {
+        "en": "Set Battery First for the next [[hours]] hours at charge rate [[percentage]] and max SoC [[soc]] with AC charge [[accharge]]",
+        "nl": "Stel Batterij Eerst in voor de volgende [[hours]] uren met laadsnelheid [[percentage]] en max SoC [[soc]] met AC laden [[accharge]]",
+        "de": "Setze Batterie Zuerst für die nächsten [[hours]] Stunden mit Lade-Rate [[percentage]] und max SoC [[soc]] mit AC Laden [[accharge]]"
+      },
+      "args": [
+        {
+          "type": "range",
+          "name": "hours",
+          "title": {
+            "en": "Hours",
+            "nl": "Uren",
+            "de": "Stunden"
+          },
+          "min": 0.25,
+          "max": 24,
+          "step": 0.25,
+          "labelDecimals": 2,
+          "label": " "
+        },
+        {
+          "type": "range",
+          "name": "percentage",
+          "title": {
+            "en": "Max Charge rate(%)",
+            "nl": "Max Laadsnelheid(%)",
+            "de": "Max Lade-Rate(%)"
+          },
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "label": "%"
+        },
+        {
+          "type": "range",
+          "name": "soc",
+          "title": {
+            "en": "Max Battery SoC(%)",
+            "nl": "Max Batterij SoC(%)",
+            "de": "Max Batterie SoC(%)"
+          },
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "label": "%"
+        },
+        {
+          "type": "checkbox",
+          "name": "accharge",
+          "title": {
+            "en": "AC charge enabled",
+            "nl": "AC laden geactiveerd",
+            "de": "AC Laden aktiviert"
+          }
+        }
+      ]
+    },
+    {
+      "id": "battery_min_cap_load_first",
+      "title": {
+        "en": "Set Load First Battery Minimum Capacity to",
+        "nl": "Stel de minimale capaciteit van de batterij in voor Belasting Eerst op",
+        "de": "Setze Load Zuerst Batteriemindeststand auf"
+      },
+      "titleFormatted": {
+        "en": "Set Load first Battery Minimum Capacity to [[percentage]]",
+        "nl": "Stel de minimale capaciteit van de batterij in voor Belasting Eerst op [[percentage]]",
+        "de": "Setze Load Zuerst Batteriemindeststand auf [[percentage]]"
+      },
+      "args": [
+        {
+          "type": "range",
+          "name": "percentage",
+          "title": {
+            "en": "Load First minimum SoC(%)",
+            "nl": "Minimale SoC van Belasting Eerst(%)",
+            "de": "Load Zuerst Mindeststand(%)"
+          },
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "label": "%"
+        }
+      ]
+    },
+    {
+      "id": "discharge_rate_grid_first",
+      "title": {
+        "en": "Set Grid First Battery Discharge Rate to",
+        "nl": "Stel de ontlaadsnelheid van de batterij in voor Net Eerst op",
+        "de": "Setze Netz Zuerst Batterielade-Rate auf"
+      },
+      "titleFormatted": {
+        "en": "Set Grid First Battery Discharge Rate to [[percentage]]",
+        "nl": "Stel de ontlaadsnelheid van de batterij in voor Net Eerst op [[percentage]]",
+        "de": "Setze Netz Zuerst Batterielade-Rate auf [[percentage]]"
+      },
+      "args": [
+        {
+          "type": "range",
+          "name": "percentage",
+          "title": {
+            "en": "Discharge Rate(%)",
+            "nl": "Ontlaadsnelheid(%)",
+            "de": "EntLade-Rate(%)"
+          },
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "label": "%"
+        }
+      ]
+    },
+    {
+      "id": "charge_rate_batt_first",
+      "title": {
+        "en": "Set Batt First Battery Charge Rate to",
+        "nl": "Stel de laadsnelheid van de batterij in voor Batterij Eerst op",
+        "de": "Setze Batterie Zuerst Batterielade-Rate auf"
+      },
+      "titleFormatted": {
+        "en": "Set Batt First Battery Charge Rate to [[percentage]]",
+        "nl": "Stel de laadsnelheid van de batterij in voor Batterij Eerst op [[percentage]]",
+        "de": "Setze Batterie Zuerst Batterielade-Rate auf [[percentage]]"
+      },
+      "args": [
+        {
+          "type": "range",
+          "name": "percentage",
+          "title": {
+            "en": "Charge Rate(%)",
+            "nl": "Laadsnelheid(%)",
+            "de": "Lade-Rate(%)"
+          },
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "label": "%"
+        }
+      ]
+    },
+    {
+      "id": "battfirsttime1",
+      "title": {
+        "en": "Battery First, time slot 1:",
+        "nl": "Batterij Eerst, tijdslot 1:",
+        "de": "Batterie Zuerst, Zeitfenster 1:"
+      },
+      "titleFormatted": {
+        "en": "Battery First, time slot 1: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "nl": "Batterij Eerst, tijdslot 1: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "de": "Batterie Zuerst, Zeitfenster 1: [[starttime]] ~ [[stoptime]] state: [[active]]"
+      },
+      "args": [
+        {
+          "type": "time",
+          "name": "starttime",
+          "title": {
+            "en": "Start Time",
+            "nl": "Starttijd",
+            "de": "Startzeit"
+          },
+          "placeholder": {
+            "en": "13:37"
+          }
+        },
+        {
+          "type": "time",
+          "name": "stoptime",
+          "title": {
+            "en": "Stop Time",
+            "nl": "Stop tijd",
+            "de": "Stop Zeit"
+          },
+          "placeholder": {
+            "en": "14:37"
+          }
+        },
+        {
+          "name": "active",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "0",
+              "title": {
+                "en": "Disabled",
+                "de": "Deaktiviert"
+              }
+            },
+            {
+              "id": "1",
+              "title": {
+                "en": "Enabled",
+                "de": "Aktiviert"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gridfirsttime1",
+      "title": {
+        "en": "Grid First, time slot 1:",
+        "nl": "Net Eerst, tijdslot 1:",
+        "de": "Netz Zuerst, Zeitfenster 1:"
+      },
+      "titleFormatted": {
+        "en": "Grid First, time slot 1: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "nl": "Net Eerst, tijdslot 1: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "de": "Netz zuerst, Zeitfenster 1: [[starttime]] ~ [[stoptime]] state: [[active]]"
+      },
+      "args": [
+        {
+          "type": "time",
+          "name": "starttime",
+          "title": {
+            "en": "Start Time",
+            "nl": "Starttijd",
+            "de": "Startzeit"
+          },
+          "placeholder": {
+            "en": "13:37"
+          }
+        },
+        {
+          "type": "time",
+          "name": "stoptime",
+          "title": {
+            "en": "Stop Time",
+            "nl": "Stop tijd",
+            "de": "Stop Zeit"
+          },
+          "placeholder": {
+            "en": "14:37"
+          }
+        },
+        {
+          "name": "active",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "0",
+              "title": {
+                "en": "Disabled",
+                "de": "Deaktiviert"
+              }
+            },
+            {
+              "id": "1",
+              "title": {
+                "en": "Enabled",
+                "de": "Aktiviert"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battfirsttime2",
+      "title": {
+        "en": "Battery First, time slot 2:",
+        "nl": "Batterij Eerst, tijdslot 2:",
+        "de": "Batterie Zuerst, Zeitfenster 2:"
+      },
+      "titleFormatted": {
+        "en": "Battery First, time slot 2: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "nl": "Batterij Eerst, tijdslot 2: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "de": "Batterie Zuerst, Zeitfenster 2: [[starttime]] ~ [[stoptime]] state: [[active]]"
+      },
+      "args": [
+        {
+          "type": "time",
+          "name": "starttime",
+          "title": {
+            "en": "Start Time",
+            "nl": "Starttijd",
+            "de": "Startzeit"
+          },
+          "placeholder": {
+            "en": "13:37"
+          }
+        },
+        {
+          "type": "time",
+          "name": "stoptime",
+          "title": {
+            "en": "Stop Time",
+            "nl": "Stop tijd",
+            "de": "Stop Zeit"
+          },
+          "placeholder": {
+            "en": "14:37"
+          }
+        },
+        {
+          "name": "active",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "0",
+              "title": {
+                "en": "Disabled",
+                "de": "Deaktiviert"
+              }
+            },
+            {
+              "id": "1",
+              "title": {
+                "en": "Enabled",
+                "de": "Aktiviert"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battfirsttime3",
+      "title": {
+        "en": "Battery First, time slot 3:",
+        "nl": "Batterij Eerst, tijdslot 3:",
+        "de": "Batterie Zuerst, Zeitfenster 3:"
+      },
+      "titleFormatted": {
+        "en": "Battery First, time slot 3: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "nl": "Batterij Eerst, tijdslot 3: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "de": "Batterie Zuerst, Zeitfenster 3: [[starttime]] ~ [[stoptime]] state: [[active]]"
+      },
+      "args": [
+        {
+          "type": "time",
+          "name": "starttime",
+          "title": {
+            "en": "Start Time",
+            "nl": "Starttijd",
+            "de": "Startzeit"
+          },
+          "placeholder": {
+            "en": "13:37"
+          }
+        },
+        {
+          "type": "time",
+          "name": "stoptime",
+          "title": {
+            "en": "Stop Time",
+            "nl": "Stop tijd",
+            "de": "Stop Zeit"
+          },
+          "placeholder": {
+            "en": "14:37"
+          }
+        },
+        {
+          "name": "active",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "0",
+              "title": {
+                "en": "Disabled",
+                "de": "Deaktiviert"
+              }
+            },
+            {
+              "id": "1",
+              "title": {
+                "en": "Enabled",
+                "de": "Aktiviert"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gridfirsttime2",
+      "title": {
+        "en": "Grid First, time slot 2:",
+        "nl": "Net Eerst, tijdslot 2:",
+        "de": "Netz Zuerst, Zeitfenster 2:"
+      },
+      "titleFormatted": {
+        "en": "Grid First, time slot 2: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "nl": "Net Eerst, tijdslot 2: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "de": "Netz zuerst, Zeitfenster 2: [[starttime]] ~ [[stoptime]] state: [[active]]"
+      },
+      "args": [
+        {
+          "type": "time",
+          "name": "starttime",
+          "title": {
+            "en": "Start Time",
+            "nl": "Starttijd",
+            "de": "Startzeit"
+          },
+          "placeholder": {
+            "en": "13:37"
+          }
+        },
+        {
+          "type": "time",
+          "name": "stoptime",
+          "title": {
+            "en": "Stop Time",
+            "nl": "Stop tijd",
+            "de": "Stop Zeit"
+          },
+          "placeholder": {
+            "en": "14:37"
+          }
+        },
+        {
+          "name": "active",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "0",
+              "title": {
+                "en": "Disabled",
+                "de": "Deaktiviert"
+              }
+            },
+            {
+              "id": "1",
+              "title": {
+                "en": "Enabled",
+                "de": "Aktiviert"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gridfirsttime3",
+      "title": {
+        "en": "Grid First, time slot 3:",
+        "nl": "Net Eerst, tijdslot 3:",
+        "de": "Netz Zuerst, Zeitfenster 3:"
+      },
+      "titleFormatted": {
+        "en": "Grid First, time slot 3: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "nl": "Net Eerst, tijdslot 3: [[starttime]] ~ [[stoptime]] state: [[active]]",
+        "de": "Netz zuerst, Zeitfenster 3: [[starttime]] ~ [[stoptime]] state: [[active]]"
+      },
+      "args": [
+        {
+          "type": "time",
+          "name": "starttime",
+          "title": {
+            "en": "Start Time",
+            "nl": "Starttijd",
+            "de": "Startzeit"
+          },
+          "placeholder": {
+            "en": "13:37"
+          }
+        },
+        {
+          "type": "time",
+          "name": "stoptime",
+          "title": {
+            "en": "Stop Time",
+            "nl": "Stop tijd",
+            "de": "Stop Zeit"
+          },
+          "placeholder": {
+            "en": "14:37"
+          }
+        },
+        {
+          "name": "active",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "0",
+              "title": {
+                "en": "Disabled",
+                "de": "Deaktiviert"
+              }
+            },
+            {
+              "id": "1",
+              "title": {
+                "en": "Enabled",
+                "de": "Aktiviert"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "register_scan",
+      "title": {
+        "en": "Run register scan",
+        "nl": "Registerscan uitvoeren"
+      },
+      "titleFormatted": {
+        "en": "Run register scan [[label]] on [[range]] ([[source]])",
+        "nl": "Registerscan [[label]] uitvoeren op [[range]] ([[source]])"
+      },
+      "hint": {
+        "en": "Reads all registers in the range and stores them. Compare scans in the app settings (Homey app > Apps > this app > Settings).",
+        "nl": "Leest alle registers in het bereik en bewaart ze. Vergelijk scans in de app-instellingen (Homey-app > Apps > deze app > Instellingen)."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "label",
+          "placeholder": {
+            "en": "e.g. pc on",
+            "nl": "bv. pc aan"
+          }
+        },
+        {
+          "type": "dropdown",
+          "name": "range",
+          "values": [
+            {
+              "id": "storage",
+              "label": {
+                "en": "1000-1124 (storage/EPS)",
+                "nl": "1000-1124 (opslag/EPS)"
+              }
+            },
+            {
+              "id": "basic",
+              "label": {
+                "en": "0-124 (PV/grid)",
+                "nl": "0-124 (PV/net)"
+              }
+            },
+            {
+              "id": "extended",
+              "label": {
+                "en": "3000-3374 (extended)",
+                "nl": "3000-3374 (uitgebreid)"
+              }
+            },
+            {
+              "id": "all",
+              "label": {
+                "en": "All ranges",
+                "nl": "Alle bereiken"
+              }
+            }
+          ]
+        },
+        {
+          "type": "dropdown",
+          "name": "source",
+          "values": [
+            {
+              "id": "input",
+              "label": {
+                "en": "Input registers",
+                "nl": "Input-registers"
+              }
+            },
+            {
+              "id": "holding",
+              "label": {
+                "en": "Holding registers",
+                "nl": "Holding-registers"
+              }
+            },
+            {
+              "id": "both",
+              "label": {
+                "en": "Both",
+                "nl": "Beide"
+              }
+            }
+          ]
+        }
+      ],
+      "tokens": [
+        {
+          "name": "registers",
+          "type": "number",
+          "title": {
+            "en": "Registers read",
+            "nl": "Gelezen registers"
+          },
+          "example": 125
+        }
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "value_changed",
+      "title": {
+        "en": "A value changed",
+        "nl": "Een waarde is veranderd"
+      },
+      "titleFormatted": {
+        "en": "[[value]] changed",
+        "nl": "[[value]] is veranderd"
+      },
+      "hint": {
+        "en": "Fires when the chosen value differs from the previous reading.",
+        "nl": "Gaat af wanneer de gekozen waarde verschilt van de vorige uitlezing."
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "value",
+          "title": {
+            "en": "Value",
+            "nl": "Waarde"
+          },
+          "placeholder": {
+            "en": "Choose a value",
+            "nl": "Kies een waarde"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "value",
+          "type": "number",
+          "title": {
+            "en": "New value",
+            "nl": "Nieuwe waarde"
+          },
+          "example": 1250
+        },
+        {
+          "name": "previous",
+          "type": "number",
+          "title": {
+            "en": "Previous value",
+            "nl": "Vorige waarde"
+          },
+          "example": 980
+        },
+        {
+          "name": "difference",
+          "type": "number",
+          "title": {
+            "en": "Difference",
+            "nl": "Verschil"
+          },
+          "example": 270
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "title": {
+            "en": "Name",
+            "nl": "Naam"
+          },
+          "example": "Battery Power charge"
+        }
+      ]
+    },
+    {
+      "id": "eps_activated",
+      "title": {
+        "en": "Backup became active (grid down)",
+        "nl": "Noodstroom werd actief (net weg)"
+      },
+      "hint": {
+        "en": "The grid failed and the inverter now feeds the EPS output itself (system mode 7 or 8).",
+        "nl": "Het net is uitgevallen en de omvormer voedt de EPS-uitgang nu zelf (systeemmodus 7 of 8)."
+      },
+      "tokens": [
+        {
+          "name": "mode",
+          "type": "string",
+          "title": {
+            "en": "System mode",
+            "nl": "Systeemmodus"
+          },
+          "example": "EPS / noodstroom (batterij)"
+        }
+      ]
+    },
+    {
+      "id": "eps_deactivated",
+      "title": {
+        "en": "Backup ended (grid back)",
+        "nl": "Noodstroom beëindigd (net terug)"
+      },
+      "tokens": [
+        {
+          "name": "mode",
+          "type": "string",
+          "title": {
+            "en": "System mode",
+            "nl": "Systeemmodus"
+          },
+          "example": "Normaal (PV + batterij, net)"
+        }
+      ]
+    },
+    {
+      "id": "eps_power_changed",
+      "title": {
+        "en": "EPS power changed",
+        "nl": "EPS-vermogen is veranderd"
+      },
+      "tokens": [
+        {
+          "name": "power",
+          "type": "number",
+          "title": {
+            "en": "EPS power (W)",
+            "nl": "EPS-vermogen (W)"
+          },
+          "example": 250
+        }
+      ],
+      "hint": {
+        "en": "Only power produced by the inverter itself is reported; while the grid is present the EPS output is fed from the grid and reads 0 W.",
+        "nl": "Alleen vermogen dat de omvormer zelf levert wordt gemeld; zolang het net er is, wordt de EPS-uitgang via het net gevoed en staat dit op 0 W."
+      }
+    },
+    {
+      "id": "custom_value_changed",
+      "title": {
+        "en": "Extra register value changed",
+        "nl": "Waarde van extra register is veranderd"
+      },
+      "titleFormatted": {
+        "en": "Value of [[register]] changed",
+        "nl": "Waarde van [[register]] is veranderd"
+      },
+      "hint": {
+        "en": "Leave the register empty to trigger on any extra register.",
+        "nl": "Laat het register leeg om op elk extra register te reageren."
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "register",
+          "title": {
+            "en": "Register",
+            "nl": "Register"
+          },
+          "placeholder": {
+            "en": "Choose an extra register",
+            "nl": "Kies een extra register"
+          },
+          "required": false
+        }
+      ],
+      "tokens": [
+        {
+          "name": "name",
+          "type": "string",
+          "title": {
+            "en": "Name",
+            "nl": "Naam"
+          },
+          "example": "EPS L2 vermogen"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "title": {
+            "en": "Value",
+            "nl": "Waarde"
+          },
+          "example": 123.4
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "title": {
+            "en": "Unit",
+            "nl": "Eenheid"
+          },
+          "example": "W"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "value_changed_last_poll",
+      "title": {
+        "en": "A value !{{changed|did not change}} since the previous reading",
+        "nl": "Een waarde !{{is|is niet}} veranderd t.o.v. de vorige uitlezing"
+      },
+      "titleFormatted": {
+        "en": "[[value]] !{{changed|did not change}} since the previous reading",
+        "nl": "[[value]] !{{is|is niet}} veranderd t.o.v. de vorige uitlezing"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "value",
+          "title": {
+            "en": "Value",
+            "nl": "Waarde"
+          },
+          "placeholder": {
+            "en": "Choose a value",
+            "nl": "Kies een waarde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eps_is_active",
+      "title": {
+        "en": "Backup !{{is|is not}} active (grid down)",
+        "nl": "Noodstroom !{{is|is niet}} actief (net weg)"
+      }
+    },
+    {
+      "id": "eps_power_above",
+      "title": {
+        "en": "EPS power !{{is|is not}} above ...",
+        "nl": "EPS-vermogen !{{is|is niet}} hoger dan ..."
+      },
+      "titleFormatted": {
+        "en": "EPS power !{{is|is not}} above [[power]] W",
+        "nl": "EPS-vermogen !{{is|is niet}} hoger dan [[power]] W"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "power",
+          "min": 0,
+          "step": 1,
+          "placeholder": {
+            "en": "Watt",
+            "nl": "Watt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom_value_above",
+      "title": {
+        "en": "Extra register !{{is|is not}} above ...",
+        "nl": "Extra register !{{is|is niet}} hoger dan ..."
+      },
+      "titleFormatted": {
+        "en": "[[register]] !{{is|is not}} above [[value]]",
+        "nl": "[[register]] !{{is|is niet}} hoger dan [[value]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "register",
+          "title": {
+            "en": "Register",
+            "nl": "Register"
+          },
+          "placeholder": {
+            "en": "Choose an extra register",
+            "nl": "Kies een extra register"
+          }
+        },
+        {
+          "type": "number",
+          "name": "value",
+          "step": 0.01,
+          "placeholder": {
+            "en": "Value",
+            "nl": "Waarde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "custom_value_equals",
+      "title": {
+        "en": "Extra register !{{is|is not}} equal to ...",
+        "nl": "Extra register !{{is|is niet}} gelijk aan ..."
+      },
+      "titleFormatted": {
+        "en": "[[register]] !{{is|is not}} equal to [[value]]",
+        "nl": "[[register]] !{{is|is niet}} gelijk aan [[value]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "register",
+          "title": {
+            "en": "Register",
+            "nl": "Register"
+          },
+          "placeholder": {
+            "en": "Choose an extra register",
+            "nl": "Kies een extra register"
+          }
+        },
+        {
+          "type": "number",
+          "name": "value",
+          "step": 0.01,
+          "placeholder": {
+            "en": "Value",
+            "nl": "Waarde"
+          }
+        }
+      ]
+    }
+  ]
+}

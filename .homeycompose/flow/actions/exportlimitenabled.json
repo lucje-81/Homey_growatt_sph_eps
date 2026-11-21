@@ -1,0 +1,73 @@
+{
+  "title": {
+    "en": "Set export limit to",
+    "da": "Indstil eksportgrænse til",
+    "de": "Exportbegrenzung festlegen auf",
+    "es": "Establecer el límite de exportación en",
+    "fr": "Définir la limite d’exportation à",
+    "it": "Impostare il limite di esportazione su",
+    "ko": "수출 제한 설정:",
+    "nl": "Stel de exportlimiet in op",
+    "no": "Angi eksportgrense til",
+    "pl": "Ustaw limit eksportu na",
+    "sv": "Ställ in exportbegränsningen till"
+  },
+  "titleFormatted": {
+    "en": "Set export limit to [[mode]]",
+    "da": "Indstil eksportgrænse til [[mode]]",
+    "de": "Exportbegrenzung auf [[mode]] festlegen",
+    "es": "Establecer el límite de exportación en [[mode]]",
+    "fr": "Définir la limite d’exportation à [[mode]]",
+    "it": "Impostare il limite di esportazione su [[mode]]",
+    "ko": "수출 제한을 [[mode]]로 설정",
+    "nl": "Stel de exportlimiet in op [[mode]]",
+    "no": "Angi eksportgrense til [[mode]]",
+    "pl": "Ustaw limit eksportu na [[mode]]",
+    "sv": "Ställ in exportbegränsningen till [[mode]]"
+  },
+  "args": [
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "Disabled",
+            "da": "Deaktiveret",
+            "de": "Deaktiviert",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "it": "Disattivato",
+            "ko": "비활성화됨",
+            "nl": "Uit",
+            "no": "Deaktivert",
+            "pl": "Wyłączone",
+            "sv": "Inaktiverad"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "Enabled",
+            "da": "Aktiveret",
+            "de": "Aktiviert",
+            "es": "Activado",
+            "fr": "Activé",
+            "it": "Attivato",
+            "ko": "활성화됨",
+            "nl": "Aan",
+            "no": "Aktivert",
+            "pl": "Włączone",
+            "sv": "Aktiverad"
+          }
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=growatt_sph"
+    }
+  ]
+}

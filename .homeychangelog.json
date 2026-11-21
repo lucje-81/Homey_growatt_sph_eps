@@ -1,0 +1,34 @@
+{
+  "1.6.0": {
+    "en": "New 'Growatt home battery' device for Homey Energy; solar power from PV input to avoid double counting",
+    "nl": "Nieuw apparaat 'Growatt thuisbatterij' voor Homey Energy; zonne-energie uit PV-opbrengst om dubbeltelling te vermijden"
+  },
+  "1.3.0": {
+    "en": "Signed grid and battery power for dashboards; 'value changed' trigger and condition for any value",
+    "nl": "Net- en batterijvermogen met teken voor dashboards; kaarten 'waarde is veranderd' voor elke waarde"
+  },
+  "1.2.3": {
+    "en": "EPS values ordered per quantity: L1, L2, L3 after each other",
+    "nl": "EPS-waarden geordend: L1, L2 en L3 na elkaar"
+  },
+  "1.2.2": {
+    "en": "EPS current L2/L3 added",
+    "nl": "EPS-stroom L2/L3 toegevoegd"
+  },
+  "1.2.1": {
+    "en": "EPS load scale corrected to 0.1 %",
+    "nl": "Schaal EPS-belasting gecorrigeerd naar 0,1 %"
+  },
+  "1.2.0": {
+    "en": "Battery/Grid First interval cards use the inverter clock; inverter clock shown on device",
+    "nl": "Kaarten Batterij/Net Eerst voor X uur gebruiken de klok van de omvormer; klok omvormer zichtbaar op het apparaat"
+  },
+  "1.1.0": {
+    "en": "Backup-active renamed, EPS L2/L3 for three-phase models, register scan with comparison page",
+    "nl": "'Noodstroom actief' hernoemd, EPS L2/L3 voor driefasenmodellen, registerscan met vergelijkingspagina"
+  },
+  "1.0.0": {
+    "en": "First version",
+    "nl": "Eerste versie"
+  }
+}

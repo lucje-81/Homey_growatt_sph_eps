@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Output max power limited",
+    "de": "Maximale Ausgangsleistung begrenzt"
+  },
+  "units": {
+    "en": "W"
+  },
+  "insights": true,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

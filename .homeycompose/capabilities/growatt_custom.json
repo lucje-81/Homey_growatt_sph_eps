@@ -1,0 +1,13 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Extra register",
+    "nl": "Extra register"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "decimals": 2,
+  "uiComponent": "sensor",
+  "icon": "/assets/volt.svg"
+}

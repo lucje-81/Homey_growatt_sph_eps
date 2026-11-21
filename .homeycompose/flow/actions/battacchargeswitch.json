@@ -1,0 +1,45 @@
+{
+  "title": {
+    "en": "Set Battery AC charge switch to",
+    "nl": "Zet de batterij AC laden op",
+    "de": "Setze Netzladung der Batterie auf",
+    "sv": "Ställ in batteriets AC-laddningsbrytare till"
+  },
+  "titleFormatted": {
+    "en": "Set Battery AC charge switch to [[mode]]",
+    "nl": "Zet de batterij AC laden [[mode]]",
+    "de": "Setze Netzladung der Batterie auf [[mode]]",
+    "sv": "Ställ in batteriets AC-laddningsbrytare till [[mode]]"
+  },
+  "args": [
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "Disabled",
+            "nl": "Uit",
+            "de": "Deaktiviert",
+            "sv": "Inaktiverad"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "Enabled",
+            "nl": "Aan",
+            "de": "Aktiviert",
+            "sv": "Aktiverad"
+          }
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=growatt_sph"
+    }
+  ]
+}

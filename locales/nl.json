@@ -1,0 +1,21 @@
+{
+  "pair": {
+    "title_growatt": "Growatt-omvormer toevoegen",
+    "nosettings": "Vul alle verplichte velden in.",
+    "intro": "Vul het IP-adres en de poort van je omvormer in en stel de pollingfrequentie in.",
+    "address": "IP-adres",
+    "port": "Poort",
+    "polling": "Pollingfrequentie",
+    "deviceid": "Apparaat-ID",
+    "deviceidbattery": "Heeft batterij",
+    "deviceid2": "Apparaat-ID2",
+    "deviceid2battery": "Heeft batterij",
+    "connect": "Verbinden"
+  },
+  "Unreachable": "Onbereikbaar",
+  "Off": "Uit",
+  "BatteryStandby": "Batterij stand-by",
+  "Charge": "Batterij laadt",
+  "Discharge": "Batterij ontlaadt",
+  "NA": "Informatie niet beschikbaar"
+}

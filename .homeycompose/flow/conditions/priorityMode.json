@@ -1,0 +1,60 @@
+{
+  "title": {
+    "en": "Inverter priority !{{is|is not}}",
+    "nl": "Omvormerprioriteit !{{is|is niet}}",
+    "de": "Wechselrichter-Priorität !{{ist|ist nicht}}",
+    "sv": "Växelriktarprioritet !{{är|är inte}}"
+  },
+  "titleFormatted": {
+    "en": "Inverter priority !{{is|is not}} [[priority]]",
+    "nl": "Omvormerprioriteit !{{is|is niet}} [[priority]]",
+    "de": "Wechselrichter-Priorität !{{ist|ist nicht}} [[priority]]",
+    "sv": "Växelriktarprioritet !{{är|är inte}} [[priority]]"
+  },
+  "hint": {
+    "en": "Inverter priority",
+    "nl": "Omvormerprioriteit",
+    "de": "Wechselrichter-Priorität",
+    "sv": "Växelriktarprioritet"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=growatt_sph"
+    },
+    {
+      "name": "priority",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "0",
+          "label": {
+            "en": "Load First",
+            "nl": "Belasting eerst",
+            "de": "Last zuerst",
+            "sv": "Först lasten"
+          }
+        },
+        {
+          "id": "1",
+          "label": {
+            "en": "Battery First",
+            "nl": "Batterij eerst",
+            "de": "Batterie zuerst",
+            "sv": "Först batteriet"
+          }
+        },
+        {
+          "id": "2",
+          "label": {
+            "en": "Grid First",
+            "nl": "Net eerst",
+            "de": "Netz zuerst",
+            "sv": "Först elnätet"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; color: #222; margin: 0; padding: 12px; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    p.hint { color: #666; margin: 0 0 12px; line-height: 1.4; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    label { font-weight: 600; }
+    select, button, input[type=text] { font-size: 14px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+    button { cursor: pointer; }
+    button.danger { color: #b00020; border-color: #e3a3ad; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { text-align: right; padding: 4px 6px; border-bottom: 1px solid #eee; white-space: nowrap; }
+    th { position: sticky; top: 0; background: #fafafa; font-size: 12px; color: #555; }
+    td:first-child, th:first-child { text-align: left; }
+    tr.changed td { background: #fff6d6; }
+    tr:hover td { background: #eef4ff; cursor: pointer; }
+    .muted { color: #999; }
+    .up { color: #0a7d32; } .down { color: #b00020; }
+    #line { width: 100%; box-sizing: border-box; font-family: monospace; }
+    #csv { width: 100%; height: 120px; font-family: monospace; font-size: 12px; box-sizing: border-box; }
+    .empty { padding: 20px; text-align: center; color: #777; border: 1px dashed #ccc; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Registerscans vergelijken</h1>
+  <p class="hint">
+    Start een scan met de flowkaart <b>Registerscan uitvoeren</b> (bv. eerst "pc uit", dan "pc aan").
+    Kies hieronder scan A en B: registers die verschillen worden geel gemarkeerd. Klik op een rij om een regel
+    voor <i>Extra registers</i> te krijgen. De laatste 6 scans worden bewaard.
+  </p>
+
+  <div id="empty" class="empty" style="display:none">Nog geen scans. Voer eerst de flowkaart "Registerscan uitvoeren" uit.</div>
+
+  <div id="ui" style="display:none">
+    <div class="row">
+      <label for="a">A</label><select id="a"></select>
+      <label for="b">B</label><select id="b"></select>
+    </div>
+    <div class="row">
+      <select id="src">
+        <option value="input">Input-registers</option>
+        <option value="holding">Holding-registers</option>
+      </select>
+      <label><input type="checkbox" id="onlyDiff" checked> alleen verschillen</label>
+      <label><input type="checkbox" id="hideZero"> verberg registers die in A en B 0 zijn</label>
+    </div>
+    <div class="row">
+      <input type="text" id="line" readonly placeholder="Klik op een rij voor een regel om bij Extra registers te plakken">
+    </div>
+    <div id="summary" class="hint"></div>
+    <div style="max-height: 55vh; overflow: auto; border: 1px solid #eee; border-radius: 6px;">
+      <table>
+        <thead><tr><th>Register</th><th>A</th><th>B</th><th>B − A</th><th>A als INT16</th><th>B als INT16</th><th>A 32-bit (+volgende)</th><th>B 32-bit (+volgende)</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="csvBtn">Toon als CSV</button>
+      <button id="clearBtn" class="danger">Alle scans wissen</button>
+    </div>
+    <textarea id="csv" style="display:none" readonly></textarea>
+  </div>
+
+  <script type="text/javascript">
+    var scans = [];
+    var H;
+    var $ = function (id) { return document.getElementById(id); };
+
+    function int16(v) { return v >= 0x8000 ? v - 0x10000 : v; }
+    function u32(map, addr) {
+      if (map[addr] === undefined || map[addr + 1] === undefined) return '';
+      return map[addr] * 65536 + map[addr + 1];
+    }
+    function fmtTime(iso) {
+      try { return new Date(iso).toLocaleString('nl-BE'); } catch (e) { return iso; }
+    }
+
+    function fillSelects() {
+      var a = $('a'), b = $('b');
+      a.innerHTML = ''; b.innerHTML = '';
+      scans.forEach(function (s, i) {
+        var n = Object.keys(s.input || {}).length + Object.keys(s.holding || {}).length;
+        var text = s.label + ' – ' + fmtTime(s.time) + ' (' + s.range + ', ' + n + ' reg.)';
+        a.add(new Option(text, i)); b.add(new Option(text, i));
+      });
+      // default: A = older, B = newest
+      a.value = scans.length > 1 ? 1 : 0;
+      b.value = 0;
+    }
+
+    function render() {
+      if (!scans.length) { $('empty').style.display = 'block'; $('ui').style.display = 'none'; return; }
+      $('empty').style.display = 'none'; $('ui').style.display = 'block';
+      var A = scans[Number($('a').value)] || {}, B = scans[Number($('b').value)] || {};
+      var src = $('src').value;
+      var ma = A[src] || {}, mb = B[src] || {};
+      var addrs = {};
+      Object.keys(ma).forEach(function (k) { addrs[k] = 1; });
+      Object.keys(mb).forEach(function (k) { addrs[k] = 1; });
+      var list = Object.keys(addrs).map(Number).sort(function (x, y) { return x - y; });
+      var onlyDiff = $('onlyDiff').checked, hideZero = $('hideZero').checked;
+      var html = '', shown = 0, changed = 0;
+      list.forEach(function (addr) {
+        var va = ma[addr], vb = mb[addr];
+        var diff = (va !== undefined && vb !== undefined) ? vb - va : null;
+        var isChanged = va !== vb;
+        if (isChanged) changed++;
+        if (onlyDiff && !isChanged) return;
+        if (hideZero && !va && !vb) return;
+        shown++;
+        var cls = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'muted');
+        html += '<tr class="' + (isChanged ? 'changed' : '') + '" data-addr="' + addr + '">' +
+          '<td>' + addr + '</td>' +
+          '<td>' + (va === undefined ? '<span class="muted">–</span>' : va) + '</td>' +
+          '<td>' + (vb === undefined ? '<span class="muted">–</span>' : vb) + '</td>' +
+          '<td class="' + cls + '">' + (diff === null ? '' : (diff > 0 ? '+' : '') + diff) + '</td>' +
+          '<td>' + (va === undefined ? '' : int16(va)) + '</td>' +
+          '<td>' + (vb === undefined ? '' : int16(vb)) + '</td>' +
+          '<td>' + u32(ma, addr) + '</td>' +
+          '<td>' + u32(mb, addr) + '</td></tr>';
+      });
+      $('rows').innerHTML = html || '<tr><td colspan="8" class="muted">Geen registers om te tonen.</td></tr>';
+      $('summary').textContent = list.length + ' registers gelezen, ' + changed + ' verschillend, ' + shown + ' getoond.';
+    }
+
+    function showCsv() {
+      var A = scans[Number($('a').value)] || {}, B = scans[Number($('b').value)] || {};
+      var src = $('src').value, ma = A[src] || {}, mb = B[src] || {};
+      var addrs = {};
+      Object.keys(ma).forEach(function (k) { addrs[k] = 1; });
+      Object.keys(mb).forEach(function (k) { addrs[k] = 1; });
+      var lines = ['register;' + A.label + ';' + B.label];
+      Object.keys(addrs).map(Number).sort(function (x, y) { return x - y; }).forEach(function (addr) {
+        lines.push(addr + ';' + (ma[addr] === undefined ? '' : ma[addr]) + ';' + (mb[addr] === undefined ? '' : mb[addr]));
+      });
+      $('csv').style.display = 'block';
+      $('csv').value = lines.join('\n');
+      $('csv').select();
+    }
+
+    function load() {
+      H.get('scans', function (err, value) {
+        if (err) return H.alert(err.message || String(err));
+        scans = Array.isArray(value) ? value : [];
+        fillSelects();
+        render();
+      });
+    }
+
+    function onHomeyReady(Homey) {
+      H = Homey;
+      ['a', 'b', 'src', 'onlyDiff', 'hideZero'].forEach(function (id) { $(id).addEventListener('change', render); });
+      $('rows').addEventListener('click', function (e) {
+        var tr = e.target.closest('tr[data-addr]');
+        if (!tr) return;
+        var src = $('src').value;
+        $('line').value = 'Register ' + tr.getAttribute('data-addr') + ' ; ' + src + ' ; ' + tr.getAttribute('data-addr') + ' ; UINT16 ; 1 ;';
+        $('line').select();
+      });
+      $('csvBtn').addEventListener('click', showCsv);
+      $('clearBtn').addEventListener('click', function () {
+        Homey.confirm('Alle opgeslagen scans wissen?', 'warning', function (err, yes) {
+          if (!yes) return;
+          Homey.set('scans', [], function () { load(); });
+        });
+      });
+      Homey.on('settings.set', function (key) { if (key === 'scans') load(); });
+      load();
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>

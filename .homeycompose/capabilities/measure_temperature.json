@@ -1,0 +1,22 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Temperature",
+    "nl": "Temperatuur",
+    "de": "Temperatur"
+  },
+  "units": {
+    "en": "°C"
+  },
+  "insights": true,
+  "desc": {
+    "en": "Temperature in degrees Celsius (°C)",
+    "nl": "Temperatuur in graden Celsius (°C)",
+    "de": "Temperatur in Grad Celsius (°C)"
+  },
+  "decimals": 2,
+  "chartType": "spline",
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

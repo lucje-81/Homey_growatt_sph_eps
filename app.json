@@ -1,0 +1,3121 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "growatt.sph.eps",
+  "version": "1.6.0",
+  "compatibility": ">=12.13.0",
+  "sdk": 3,
+  "brandColor": "#f5a623",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Growatt SPH + EPS (Modbus TCP)",
+    "nl": "Growatt SPH + EPS (Modbus TCP)"
+  },
+  "description": {
+    "en": "Read a Growatt SPH hybrid inverter over Modbus TCP, including the EPS (backup) output and your own extra registers",
+    "nl": "Lees een Growatt SPH-hybride omvormer uit via Modbus TCP, inclusief de EPS-noodstroomuitgang en je eigen extra registers"
+  },
+  "category": [
+    "energy"
+  ],
+  "tags": {
+    "en": [
+      "growatt",
+      "sph",
+      "eps",
+      "backup",
+      "modbus",
+      "inverter",
+      "solar",
+      "battery"
+    ],
+    "nl": [
+      "growatt",
+      "sph",
+      "eps",
+      "noodstroom",
+      "modbus",
+      "omvormer",
+      "zonnepanelen",
+      "batterij"
+    ]
+  },
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.jpg",
+    "large": "/assets/images/large.jpg"
+  },
+  "author": {
+    "name": "Growatt EPS app",
+    "email": "growatt-eps@example.com"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Edwin Biemond (original solaredge.modbus app)",
+        "email": "biemond@gmail.com"
+      }
+    ]
+  },
+  "flow": {
+    "conditions": [
+      {
+        "title": {
+          "en": "Grid charge !{{is|is not}}",
+          "nl": "Net opladen !{{is|is not}}",
+          "de": "Netz laden !{{is|is not}}",
+          "sv": "Nätladdning !{{är|är inte}}"
+        },
+        "titleFormatted": {
+          "en": "Grid charging !{{is|is not}} [[accharge]]",
+          "nl": "Net opladen !{{is|is not}} [[accharge]]",
+          "de": "Netz laden !{{is|is not}} [[accharge]]",
+          "sv": "Nätladdning !{{är|är inte}} [[accharge]]"
+        },
+        "hint": {
+          "en": "Whether the battery charging from grid is enabled or disabled",
+          "nl": "Of de batterij opladen van het net is ingeschakeld of uitgeschakeld",
+          "de": "Ob das Laden der Batterie vom Netz aktiviert oder deaktiviert ist",
+          "sv": "Huruvida batteriladdning från elnätet är aktiverad eller inaktiverad"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "name": "accharge",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Disabled",
+                  "nl": "Uitgeschakeld",
+                  "de": "Deaktiviert",
+                  "sv": "Av"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Enabled",
+                  "nl": "Ingeschakeld",
+                  "de": "Aktiviert",
+                  "sv": "På"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "acCharge"
+      },
+      {
+        "title": {
+          "en": "Export limit !{{is|is not}}",
+          "da": "Eksportgrænse !{{er|er ikke}}",
+          "de": "Exportlimit !{{ist|ist nicht}}",
+          "es": "Límite de exportación !{{está|no está}}",
+          "fr": "Limite d’exportation !{{est|n’est pas}}",
+          "it": "Limite di esportazione !{{è|non è}}",
+          "ko": "수출 제한 !{{활성화됨|비활성화됨}}",
+          "nl": "Exportlimiet !{{is|is niet}}",
+          "no": "Eksportgrense !{{er|er ikke}}",
+          "pl": "Limit eksportu !{{jest|nie jest}}",
+          "sv": "Exportbegränsning !{{är|är inte}}"
+        },
+        "titleFormatted": {
+          "en": "Export limit !{{is|is not}} [[exportlimit]]",
+          "da": "Eksportgrænse !{{er|er ikke}} [[exportlimit]]",
+          "de": "Exportlimit !{{ist|ist nicht}} [[exportlimit]]",
+          "es": "Límite de exportación !{{está|no está}} [[exportlimit]]",
+          "fr": "Limite d’exportation !{{est|n’est pas}} [[exportlimit]]",
+          "it": "Limite di esportazione !{{è|non è}} [[exportlimit]]",
+          "ko": "수출 제한이 [[exportlimit]] !{{상태입니다|상태가 아닙니다}}",
+          "nl": "Exportlimiet !{{is|is niet}} [[exportlimit]]",
+          "no": "Eksportgrense !{{er|er ikke}} [[exportlimit]]",
+          "pl": "Limit eksportu !{{jest|nie jest}} [[exportlimit]]",
+          "sv": "Exportbegränsning !{{är|är inte}} [[exportlimit]]"
+        },
+        "hint": {
+          "en": "Whether export limit is enabled or disabled",
+          "da": "Om eksportgrænsen er aktiveret eller deaktiveret",
+          "de": "Ob das Exportlimit aktiviert oder deaktiviert ist",
+          "es": "Si el límite de exportación está activado o desactivado",
+          "fr": "Si la limite d’exportation est activée ou désactivée",
+          "it": "Se il limite di esportazione è attivato o disattivato",
+          "ko": "수출 제한이 활성화되었는지 또는 비활성화되었는지 여부",
+          "nl": "Of de exportlimiet is ingeschakeld of uitgeschakeld",
+          "no": "Om eksportgrensen er aktivert eller deaktivert",
+          "pl": "Czy limit eksportu jest włączony czy wyłączony",
+          "sv": "Huruvida exportgränsen är aktiverad eller inaktiverad"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "name": "exportlimit",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Disabled",
+                  "da": "Deaktiveret",
+                  "de": "Deaktiviert",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivato",
+                  "ko": "비활성화됨",
+                  "nl": "Uitgeschakeld",
+                  "no": "Deaktivert",
+                  "pl": "Wyłączone",
+                  "sv": "Inaktiverad"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Enabled",
+                  "da": "Aktiveret",
+                  "de": "Aktiviert",
+                  "es": "Activado",
+                  "fr": "Activé",
+                  "it": "Attivato",
+                  "ko": "활성화됨",
+                  "nl": "Ingeschakeld",
+                  "no": "Aktivert",
+                  "pl": "Włączone",
+                  "sv": "Aktiverad"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "exportLimit"
+      },
+      {
+        "title": {
+          "en": "Inverter state !{{is|is not}}",
+          "nl": "Omvormerstatus !{{is|is niet}}",
+          "de": "Wechselrichterstatus !{{ist|ist nicht}}",
+          "sv": "Växelriktarstatus !{{är|är inte}}"
+        },
+        "titleFormatted": {
+          "en": "Inverter state !{{is|is not}} [[inverterstate]]",
+          "nl": "Omvormerstatus !{{is|is niet}} [[inverterstate]]",
+          "de": "Wechselrichterstatus !{{ist|ist nicht}} [[inverterstate]]",
+          "sv": "Växelriktarstatus !{{är|är inte}} [[inverterstate]]"
+        },
+        "hint": {
+          "en": "Whether the inverter is turned on or off",
+          "nl": "Of de omvormer is ingeschakeld of uitgeschakeld",
+          "de": "Ob der Wechselrichter ein- oder ausgeschaltet ist",
+          "sv": "Huruvida växelriktaren är på eller av"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "name": "inverterstate",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "de": "Aus",
+                  "sv": "Av"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "de": "An",
+                  "sv": "På"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "on_off"
+      },
+      {
+        "title": {
+          "en": "Inverter priority !{{is|is not}}",
+          "nl": "Omvormerprioriteit !{{is|is niet}}",
+          "de": "Wechselrichter-Priorität !{{ist|ist nicht}}",
+          "sv": "Växelriktarprioritet !{{är|är inte}}"
+        },
+        "titleFormatted": {
+          "en": "Inverter priority !{{is|is not}} [[priority]]",
+          "nl": "Omvormerprioriteit !{{is|is niet}} [[priority]]",
+          "de": "Wechselrichter-Priorität !{{ist|ist nicht}} [[priority]]",
+          "sv": "Växelriktarprioritet !{{är|är inte}} [[priority]]"
+        },
+        "hint": {
+          "en": "Inverter priority",
+          "nl": "Omvormerprioriteit",
+          "de": "Wechselrichter-Priorität",
+          "sv": "Växelriktarprioritet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "name": "priority",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Load First",
+                  "nl": "Belasting eerst",
+                  "de": "Last zuerst",
+                  "sv": "Först lasten"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Battery First",
+                  "nl": "Batterij eerst",
+                  "de": "Batterie zuerst",
+                  "sv": "Först batteriet"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Grid First",
+                  "nl": "Net eerst",
+                  "de": "Netz zuerst",
+                  "sv": "Först elnätet"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "priorityMode"
+      },
+      {
+        "id": "value_changed_last_poll",
+        "title": {
+          "en": "A value !{{changed|did not change}} since the previous reading",
+          "nl": "Een waarde !{{is|is niet}} veranderd t.o.v. de vorige uitlezing"
+        },
+        "titleFormatted": {
+          "en": "[[value]] !{{changed|did not change}} since the previous reading",
+          "nl": "[[value]] !{{is|is niet}} veranderd t.o.v. de vorige uitlezing"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "autocomplete",
+            "name": "value",
+            "title": {
+              "en": "Value",
+              "nl": "Waarde"
+            },
+            "placeholder": {
+              "en": "Choose a value",
+              "nl": "Kies een waarde"
+            }
+          }
+        ]
+      },
+      {
+        "id": "eps_is_active",
+        "title": {
+          "en": "Backup !{{is|is not}} active (grid down)",
+          "nl": "Noodstroom !{{is|is niet}} actief (net weg)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ]
+      },
+      {
+        "id": "eps_power_above",
+        "title": {
+          "en": "EPS power !{{is|is not}} above ...",
+          "nl": "EPS-vermogen !{{is|is niet}} hoger dan ..."
+        },
+        "titleFormatted": {
+          "en": "EPS power !{{is|is not}} above [[power]] W",
+          "nl": "EPS-vermogen !{{is|is niet}} hoger dan [[power]] W"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "number",
+            "name": "power",
+            "min": 0,
+            "step": 1,
+            "placeholder": {
+              "en": "Watt",
+              "nl": "Watt"
+            }
+          }
+        ]
+      },
+      {
+        "id": "custom_value_above",
+        "title": {
+          "en": "Extra register !{{is|is not}} above ...",
+          "nl": "Extra register !{{is|is niet}} hoger dan ..."
+        },
+        "titleFormatted": {
+          "en": "[[register]] !{{is|is not}} above [[value]]",
+          "nl": "[[register]] !{{is|is niet}} hoger dan [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "autocomplete",
+            "name": "register",
+            "title": {
+              "en": "Register",
+              "nl": "Register"
+            },
+            "placeholder": {
+              "en": "Choose an extra register",
+              "nl": "Kies een extra register"
+            }
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "step": 0.01,
+            "placeholder": {
+              "en": "Value",
+              "nl": "Waarde"
+            }
+          }
+        ]
+      },
+      {
+        "id": "custom_value_equals",
+        "title": {
+          "en": "Extra register !{{is|is not}} equal to ...",
+          "nl": "Extra register !{{is|is niet}} gelijk aan ..."
+        },
+        "titleFormatted": {
+          "en": "[[register]] !{{is|is not}} equal to [[value]]",
+          "nl": "[[register]] !{{is|is niet}} gelijk aan [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "autocomplete",
+            "name": "register",
+            "title": {
+              "en": "Register",
+              "nl": "Register"
+            },
+            "placeholder": {
+              "en": "Choose an extra register",
+              "nl": "Kies een extra register"
+            }
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "step": 0.01,
+            "placeholder": {
+              "en": "Value",
+              "nl": "Waarde"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Set Battery AC charge switch to",
+          "nl": "Zet de batterij AC laden op",
+          "de": "Setze Netzladung der Batterie auf",
+          "sv": "Ställ in batteriets AC-laddningsbrytare till"
+        },
+        "titleFormatted": {
+          "en": "Set Battery AC charge switch to [[mode]]",
+          "nl": "Zet de batterij AC laden [[mode]]",
+          "de": "Setze Netzladung der Batterie auf [[mode]]",
+          "sv": "Ställ in batteriets AC-laddningsbrytare till [[mode]]"
+        },
+        "args": [
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Disabled",
+                  "nl": "Uit",
+                  "de": "Deaktiviert",
+                  "sv": "Inaktiverad"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "Enabled",
+                  "nl": "Aan",
+                  "de": "Aktiviert",
+                  "sv": "Aktiverad"
+                }
+              }
+            ]
+          },
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ],
+        "id": "battacchargeswitch"
+      },
+      {
+        "title": {
+          "en": "Set Battery First Maximum SoC to",
+          "nl": "Stel de maximale SoC van de batterij in voor Batterij Eerst op",
+          "de": "Setze Batterie Zuerst maximum SoC auf",
+          "sv": "Ställ in Batteri Först Maximal SoC till"
+        },
+        "titleFormatted": {
+          "en": "Set Battery First Maximum SoC to [[percentage]]",
+          "nl": "Stel de maximale SoC van de batterij in voor Batterij Eerst op [[percentage]]",
+          "de": "Setze Batterie Zuerst maximum SoC auf [[percentage]]",
+          "sv": "Ställ in Batteri Först Maximal SoC till [[percentage]]"
+        },
+        "args": [
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Maximum SoC(%)",
+              "nl": "Maximum SoC(%)",
+              "de": "Maximum SoC(%)",
+              "sv": "Max SoC(%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          },
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ],
+        "id": "battery_maximum_capacity"
+      },
+      {
+        "title": {
+          "en": "Set Grid First Battery Minimum SoC to",
+          "nl": "Stel de minimale SoC van de batterij in voor Net Eerst op",
+          "de": "Setze Netz Zuerst Batterie min SoC auf",
+          "sv": "Ställ in Nät Först Batteri Minimum SoC till"
+        },
+        "titleFormatted": {
+          "en": "Set Grid First Battery Minimum SoC to [[percentage]]",
+          "nl": "Stel de minimale SoC van de batterij in voor Net Eerst op [[percentage]]",
+          "de": "Setze Netz Zuerst Batterie min SoC auf [[percentage]]",
+          "sv": "Ställ in Nät Först Batteri Minimum SoC till [[percentage]]"
+        },
+        "args": [
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Minimum SoC(%)",
+              "nl": "Minimum SoC(%)",
+              "de": "Minimum SoC(%)",
+              "sv": "Min SoC(%)"
+            },
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          },
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ],
+        "id": "battery_minimum_capacity"
+      },
+      {
+        "title": {
+          "en": "Set export limit to",
+          "da": "Indstil eksportgrænse til",
+          "de": "Exportbegrenzung festlegen auf",
+          "es": "Establecer el límite de exportación en",
+          "fr": "Définir la limite d’exportation à",
+          "it": "Impostare il limite di esportazione su",
+          "ko": "수출 제한 설정:",
+          "nl": "Stel de exportlimiet in op",
+          "no": "Angi eksportgrense til",
+          "pl": "Ustaw limit eksportu na",
+          "sv": "Ställ in exportbegränsningen till"
+        },
+        "titleFormatted": {
+          "en": "Set export limit to [[mode]]",
+          "da": "Indstil eksportgrænse til [[mode]]",
+          "de": "Exportbegrenzung auf [[mode]] festlegen",
+          "es": "Establecer el límite de exportación en [[mode]]",
+          "fr": "Définir la limite d’exportation à [[mode]]",
+          "it": "Impostare il limite di esportazione su [[mode]]",
+          "ko": "수출 제한을 [[mode]]로 설정",
+          "nl": "Stel de exportlimiet in op [[mode]]",
+          "no": "Angi eksportgrense til [[mode]]",
+          "pl": "Ustaw limit eksportu na [[mode]]",
+          "sv": "Ställ in exportbegränsningen till [[mode]]"
+        },
+        "args": [
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Disabled",
+                  "da": "Deaktiveret",
+                  "de": "Deaktiviert",
+                  "es": "Desactivado",
+                  "fr": "Désactivé",
+                  "it": "Disattivato",
+                  "ko": "비활성화됨",
+                  "nl": "Uit",
+                  "no": "Deaktivert",
+                  "pl": "Wyłączone",
+                  "sv": "Inaktiverad"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "Enabled",
+                  "da": "Aktiveret",
+                  "de": "Aktiviert",
+                  "es": "Activado",
+                  "fr": "Activé",
+                  "it": "Attivato",
+                  "ko": "활성화됨",
+                  "nl": "Aan",
+                  "no": "Aktivert",
+                  "pl": "Włączone",
+                  "sv": "Aktiverad"
+                }
+              }
+            ]
+          },
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ],
+        "id": "exportlimitenabled"
+      },
+      {
+        "title": {
+          "en": "Set export limit to",
+          "da": "Indstil eksportgrænse til",
+          "de": "Exportbegrenzung festlegen auf",
+          "es": "Establecer el límite de exportación en",
+          "fr": "Définir la limite d’exportation à",
+          "it": "Impostare il limite di esportazione su",
+          "ko": "수출 제한 설정:",
+          "nl": "Stel de exportlimiet in op",
+          "no": "Angi eksportgrense til",
+          "pl": "Ustaw limit eksportu na",
+          "sv": "Ställ in exportbegränsning till"
+        },
+        "titleFormatted": {
+          "en": "Set export limit to [[percentage]]",
+          "da": "Indstil eksportgrænse til [[percentage]]",
+          "de": "Exportbegrenzung auf [[percentage]] festlegen",
+          "es": "Establecer el límite de exportación en [[percentage]]",
+          "fr": "Définir la limite d’exportation à [[percentage]]",
+          "it": "Impostare il limite di esportazione su [[percentage]]",
+          "ko": "수출 제한을 [[percentage]]로 설정",
+          "nl": "Stel de exportlimiet in op [[percentage]]",
+          "no": "Angi eksportgrense til [[percentage]]",
+          "pl": "Ustaw limit eksportu na [[percentage]]",
+          "sv": "Ställ in exportbegränsning till [[percentage]]"
+        },
+        "args": [
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Export limit (%)",
+              "da": "Eksportgrænse (%)",
+              "de": "Exportbegrenzung (%)",
+              "es": "Límite de exportación (%)",
+              "fr": "Limite d’exportation (%)",
+              "it": "Limite di esportazione (%)",
+              "ko": "수출 제한 (%)",
+              "nl": "Exportlimiet (%)",
+              "no": "Eksportgrense (%)",
+              "pl": "Limit eksportu (%)",
+              "sv": "Exportbegränsning (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 0.1,
+            "labelDecimals": 1,
+            "label": "%"
+          },
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ],
+        "id": "exportlimitpowerrate"
+      },
+      {
+        "title": {
+          "en": "Set inverter state to",
+          "nl": "Stel omvormerstatus in op",
+          "de": "Setze Wechselrichterstatus auf",
+          "sv": "Ställ in växelriktarstatus till"
+        },
+        "titleFormatted": {
+          "en": "Set inverter state to [[mode]]",
+          "nl": "Stel omvormerstatus in op [[mode]]",
+          "de": "Setze Wechselrichterstatus auf [[mode]]",
+          "sv": "Ställ in växelriktarstatus till [[mode]]"
+        },
+        "args": [
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "de": "Aus",
+                  "sv": "Av"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "de": "An",
+                  "sv": "På"
+                }
+              }
+            ]
+          },
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ],
+        "id": "on_off"
+      },
+      {
+        "title": {
+          "en": "Set Priority mode to",
+          "nl": "Stel de Prioriteit in op",
+          "de": "Setze Priorität auf",
+          "sv": "Ange Prioritet till"
+        },
+        "titleFormatted": {
+          "en": "Set Priority mode to [[mode]]",
+          "nl": "Stel de Prioriteit in op [[mode]]",
+          "de": "Setze Priorität auf [[mode]]",
+          "sv": "Ange Prioritet till [[mode]]"
+        },
+        "args": [
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Load",
+                  "nl": "Belasting",
+                  "de": "Last",
+                  "sv": "Belastningen"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "Battery",
+                  "nl": "Batterij",
+                  "de": "Batterie",
+                  "sv": "Batteriet"
+                }
+              },
+              {
+                "id": "2",
+                "title": {
+                  "en": "Grid",
+                  "nl": "Net",
+                  "de": "Netz",
+                  "sv": "Elnätet"
+                }
+              }
+            ]
+          },
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ],
+        "id": "prioritymode"
+      },
+      {
+        "title": {
+          "en": "Sync Inverter Clock",
+          "nl": "Synchroniseer omvormerklok",
+          "de": "Synchronisiere Wechselrichteruhr",
+          "sv": "Synkronisera växelriktarens klocka"
+        },
+        "titleFormatted": {
+          "en": "Sync Inverter Clock, including date: [[syncdate]]",
+          "nl": "Synchroniseer omvormerklok, inclusief datum: [[syncdate]]",
+          "de": "Synchronisiere Wechselrichteruhr, einschließlich Datum: [[syncdate]]",
+          "sv": "Synkronisera växelriktarens klocka, inkl. datum: [[syncdate]]"
+        },
+        "args": [
+          {
+            "type": "checkbox",
+            "name": "syncdate",
+            "title": {
+              "en": "Set Date as well",
+              "nl": "Ook Datum  synchroniseren",
+              "de": "Auch Datum synchronisieren",
+              "sv": "Ange även datum"
+            }
+          },
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ],
+        "id": "timesync"
+      },
+      {
+        "id": "grid_first_for_interval_with_percentage",
+        "title": {
+          "en": "Set Grid First for the next xxx hour quarters with discharge rate xxx and SoC xxx",
+          "nl": "Stel Grid First in voor de volgende xxx kwarturen met ontlaadsnelheid xxx en SoC xxx",
+          "de": "Setze Netz Zuerst für die nächsten xxx Viertelstunden mit EntLade-Rate xxx und SoC xxx"
+        },
+        "titleFormatted": {
+          "en": "Set Grid First for the next [[hours]] hours at discharge rate [[percentage]] and min SoC [[soc]]",
+          "nl": "Stel Grid First in voor de volgende [[hours]] uren met ontlaadsnelheid [[percentage]] en min SoC [[soc]]",
+          "de": "Setze Netz Zuerst für die nächsten [[hours]] Stunden mit EntLade-Rate [[percentage]] und min SoC [[soc]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "range",
+            "name": "hours",
+            "title": {
+              "en": "Hours",
+              "nl": "Uren",
+              "de": "Stunden"
+            },
+            "min": 0.25,
+            "max": 24,
+            "step": 0.25,
+            "labelDecimals": 2,
+            "label": " "
+          },
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Discharge Rate(%)",
+              "nl": "Ontlaadsnelheid(%)",
+              "de": "EntLade-Rate(%)"
+            },
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          },
+          {
+            "type": "range",
+            "name": "soc",
+            "title": {
+              "en": "Minimum SoC(%)",
+              "nl": "Minimale SoC(%)",
+              "de": "Min SoC(%)"
+            },
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ]
+      },
+      {
+        "id": "batt_first_for_interval_with_percentage",
+        "title": {
+          "en": "Set Battery First for the next xxx hours with charge rate xxx and SoC xxx",
+          "nl": "Stel Batterij Eerst in voor de volgende xxx uren met laadsnelheid xxx en SoC xxx",
+          "de": "Setze Batterie Zuerst für die nächsten xxx Stunden mit Lade-Rate xxx und SoC xxx"
+        },
+        "titleFormatted": {
+          "en": "Set Battery First for the next [[hours]] hours at charge rate [[percentage]] and max SoC [[soc]] with AC charge [[accharge]]",
+          "nl": "Stel Batterij Eerst in voor de volgende [[hours]] uren met laadsnelheid [[percentage]] en max SoC [[soc]] met AC laden [[accharge]]",
+          "de": "Setze Batterie Zuerst für die nächsten [[hours]] Stunden mit Lade-Rate [[percentage]] und max SoC [[soc]] mit AC Laden [[accharge]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "range",
+            "name": "hours",
+            "title": {
+              "en": "Hours",
+              "nl": "Uren",
+              "de": "Stunden"
+            },
+            "min": 0.25,
+            "max": 24,
+            "step": 0.25,
+            "labelDecimals": 2,
+            "label": " "
+          },
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Max Charge rate(%)",
+              "nl": "Max Laadsnelheid(%)",
+              "de": "Max Lade-Rate(%)"
+            },
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          },
+          {
+            "type": "range",
+            "name": "soc",
+            "title": {
+              "en": "Max Battery SoC(%)",
+              "nl": "Max Batterij SoC(%)",
+              "de": "Max Batterie SoC(%)"
+            },
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          },
+          {
+            "type": "checkbox",
+            "name": "accharge",
+            "title": {
+              "en": "AC charge enabled",
+              "nl": "AC laden geactiveerd",
+              "de": "AC Laden aktiviert"
+            }
+          }
+        ]
+      },
+      {
+        "id": "battery_min_cap_load_first",
+        "title": {
+          "en": "Set Load First Battery Minimum Capacity to",
+          "nl": "Stel de minimale capaciteit van de batterij in voor Belasting Eerst op",
+          "de": "Setze Load Zuerst Batteriemindeststand auf"
+        },
+        "titleFormatted": {
+          "en": "Set Load first Battery Minimum Capacity to [[percentage]]",
+          "nl": "Stel de minimale capaciteit van de batterij in voor Belasting Eerst op [[percentage]]",
+          "de": "Setze Load Zuerst Batteriemindeststand auf [[percentage]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Load First minimum SoC(%)",
+              "nl": "Minimale SoC van Belasting Eerst(%)",
+              "de": "Load Zuerst Mindeststand(%)"
+            },
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ]
+      },
+      {
+        "id": "discharge_rate_grid_first",
+        "title": {
+          "en": "Set Grid First Battery Discharge Rate to",
+          "nl": "Stel de ontlaadsnelheid van de batterij in voor Net Eerst op",
+          "de": "Setze Netz Zuerst Batterielade-Rate auf"
+        },
+        "titleFormatted": {
+          "en": "Set Grid First Battery Discharge Rate to [[percentage]]",
+          "nl": "Stel de ontlaadsnelheid van de batterij in voor Net Eerst op [[percentage]]",
+          "de": "Setze Netz Zuerst Batterielade-Rate auf [[percentage]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Discharge Rate(%)",
+              "nl": "Ontlaadsnelheid(%)",
+              "de": "EntLade-Rate(%)"
+            },
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ]
+      },
+      {
+        "id": "charge_rate_batt_first",
+        "title": {
+          "en": "Set Batt First Battery Charge Rate to",
+          "nl": "Stel de laadsnelheid van de batterij in voor Batterij Eerst op",
+          "de": "Setze Batterie Zuerst Batterielade-Rate auf"
+        },
+        "titleFormatted": {
+          "en": "Set Batt First Battery Charge Rate to [[percentage]]",
+          "nl": "Stel de laadsnelheid van de batterij in voor Batterij Eerst op [[percentage]]",
+          "de": "Setze Batterie Zuerst Batterielade-Rate auf [[percentage]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "range",
+            "name": "percentage",
+            "title": {
+              "en": "Charge Rate(%)",
+              "nl": "Laadsnelheid(%)",
+              "de": "Lade-Rate(%)"
+            },
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ]
+      },
+      {
+        "id": "battfirsttime1",
+        "title": {
+          "en": "Battery First, time slot 1:",
+          "nl": "Batterij Eerst, tijdslot 1:",
+          "de": "Batterie Zuerst, Zeitfenster 1:"
+        },
+        "titleFormatted": {
+          "en": "Battery First, time slot 1: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "nl": "Batterij Eerst, tijdslot 1: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "de": "Batterie Zuerst, Zeitfenster 1: [[starttime]] ~ [[stoptime]] state: [[active]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "time",
+            "name": "starttime",
+            "title": {
+              "en": "Start Time",
+              "nl": "Starttijd",
+              "de": "Startzeit"
+            },
+            "placeholder": {
+              "en": "13:37"
+            }
+          },
+          {
+            "type": "time",
+            "name": "stoptime",
+            "title": {
+              "en": "Stop Time",
+              "nl": "Stop tijd",
+              "de": "Stop Zeit"
+            },
+            "placeholder": {
+              "en": "14:37"
+            }
+          },
+          {
+            "name": "active",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Disabled",
+                  "de": "Deaktiviert"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "Enabled",
+                  "de": "Aktiviert"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gridfirsttime1",
+        "title": {
+          "en": "Grid First, time slot 1:",
+          "nl": "Net Eerst, tijdslot 1:",
+          "de": "Netz Zuerst, Zeitfenster 1:"
+        },
+        "titleFormatted": {
+          "en": "Grid First, time slot 1: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "nl": "Net Eerst, tijdslot 1: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "de": "Netz zuerst, Zeitfenster 1: [[starttime]] ~ [[stoptime]] state: [[active]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "time",
+            "name": "starttime",
+            "title": {
+              "en": "Start Time",
+              "nl": "Starttijd",
+              "de": "Startzeit"
+            },
+            "placeholder": {
+              "en": "13:37"
+            }
+          },
+          {
+            "type": "time",
+            "name": "stoptime",
+            "title": {
+              "en": "Stop Time",
+              "nl": "Stop tijd",
+              "de": "Stop Zeit"
+            },
+            "placeholder": {
+              "en": "14:37"
+            }
+          },
+          {
+            "name": "active",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Disabled",
+                  "de": "Deaktiviert"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "Enabled",
+                  "de": "Aktiviert"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "battfirsttime2",
+        "title": {
+          "en": "Battery First, time slot 2:",
+          "nl": "Batterij Eerst, tijdslot 2:",
+          "de": "Batterie Zuerst, Zeitfenster 2:"
+        },
+        "titleFormatted": {
+          "en": "Battery First, time slot 2: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "nl": "Batterij Eerst, tijdslot 2: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "de": "Batterie Zuerst, Zeitfenster 2: [[starttime]] ~ [[stoptime]] state: [[active]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "time",
+            "name": "starttime",
+            "title": {
+              "en": "Start Time",
+              "nl": "Starttijd",
+              "de": "Startzeit"
+            },
+            "placeholder": {
+              "en": "13:37"
+            }
+          },
+          {
+            "type": "time",
+            "name": "stoptime",
+            "title": {
+              "en": "Stop Time",
+              "nl": "Stop tijd",
+              "de": "Stop Zeit"
+            },
+            "placeholder": {
+              "en": "14:37"
+            }
+          },
+          {
+            "name": "active",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Disabled",
+                  "de": "Deaktiviert"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "Enabled",
+                  "de": "Aktiviert"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "battfirsttime3",
+        "title": {
+          "en": "Battery First, time slot 3:",
+          "nl": "Batterij Eerst, tijdslot 3:",
+          "de": "Batterie Zuerst, Zeitfenster 3:"
+        },
+        "titleFormatted": {
+          "en": "Battery First, time slot 3: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "nl": "Batterij Eerst, tijdslot 3: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "de": "Batterie Zuerst, Zeitfenster 3: [[starttime]] ~ [[stoptime]] state: [[active]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "time",
+            "name": "starttime",
+            "title": {
+              "en": "Start Time",
+              "nl": "Starttijd",
+              "de": "Startzeit"
+            },
+            "placeholder": {
+              "en": "13:37"
+            }
+          },
+          {
+            "type": "time",
+            "name": "stoptime",
+            "title": {
+              "en": "Stop Time",
+              "nl": "Stop tijd",
+              "de": "Stop Zeit"
+            },
+            "placeholder": {
+              "en": "14:37"
+            }
+          },
+          {
+            "name": "active",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Disabled",
+                  "de": "Deaktiviert"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "Enabled",
+                  "de": "Aktiviert"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gridfirsttime2",
+        "title": {
+          "en": "Grid First, time slot 2:",
+          "nl": "Net Eerst, tijdslot 2:",
+          "de": "Netz Zuerst, Zeitfenster 2:"
+        },
+        "titleFormatted": {
+          "en": "Grid First, time slot 2: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "nl": "Net Eerst, tijdslot 2: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "de": "Netz zuerst, Zeitfenster 2: [[starttime]] ~ [[stoptime]] state: [[active]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "time",
+            "name": "starttime",
+            "title": {
+              "en": "Start Time",
+              "nl": "Starttijd",
+              "de": "Startzeit"
+            },
+            "placeholder": {
+              "en": "13:37"
+            }
+          },
+          {
+            "type": "time",
+            "name": "stoptime",
+            "title": {
+              "en": "Stop Time",
+              "nl": "Stop tijd",
+              "de": "Stop Zeit"
+            },
+            "placeholder": {
+              "en": "14:37"
+            }
+          },
+          {
+            "name": "active",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Disabled",
+                  "de": "Deaktiviert"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "Enabled",
+                  "de": "Aktiviert"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gridfirsttime3",
+        "title": {
+          "en": "Grid First, time slot 3:",
+          "nl": "Net Eerst, tijdslot 3:",
+          "de": "Netz Zuerst, Zeitfenster 3:"
+        },
+        "titleFormatted": {
+          "en": "Grid First, time slot 3: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "nl": "Net Eerst, tijdslot 3: [[starttime]] ~ [[stoptime]] state: [[active]]",
+          "de": "Netz zuerst, Zeitfenster 3: [[starttime]] ~ [[stoptime]] state: [[active]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "time",
+            "name": "starttime",
+            "title": {
+              "en": "Start Time",
+              "nl": "Starttijd",
+              "de": "Startzeit"
+            },
+            "placeholder": {
+              "en": "13:37"
+            }
+          },
+          {
+            "type": "time",
+            "name": "stoptime",
+            "title": {
+              "en": "Stop Time",
+              "nl": "Stop tijd",
+              "de": "Stop Zeit"
+            },
+            "placeholder": {
+              "en": "14:37"
+            }
+          },
+          {
+            "name": "active",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "title": {
+                  "en": "Disabled",
+                  "de": "Deaktiviert"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "Enabled",
+                  "de": "Aktiviert"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "register_scan",
+        "title": {
+          "en": "Run register scan",
+          "nl": "Registerscan uitvoeren"
+        },
+        "titleFormatted": {
+          "en": "Run register scan [[label]] on [[range]] ([[source]])",
+          "nl": "Registerscan [[label]] uitvoeren op [[range]] ([[source]])"
+        },
+        "hint": {
+          "en": "Reads all registers in the range and stores them. Compare scans in the app settings (Homey app > Apps > this app > Settings).",
+          "nl": "Leest alle registers in het bereik en bewaart ze. Vergelijk scans in de app-instellingen (Homey-app > Apps > deze app > Instellingen)."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "text",
+            "name": "label",
+            "placeholder": {
+              "en": "e.g. pc on",
+              "nl": "bv. pc aan"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "range",
+            "values": [
+              {
+                "id": "storage",
+                "label": {
+                  "en": "1000-1124 (storage/EPS)",
+                  "nl": "1000-1124 (opslag/EPS)"
+                }
+              },
+              {
+                "id": "basic",
+                "label": {
+                  "en": "0-124 (PV/grid)",
+                  "nl": "0-124 (PV/net)"
+                }
+              },
+              {
+                "id": "extended",
+                "label": {
+                  "en": "3000-3374 (extended)",
+                  "nl": "3000-3374 (uitgebreid)"
+                }
+              },
+              {
+                "id": "all",
+                "label": {
+                  "en": "All ranges",
+                  "nl": "Alle bereiken"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "source",
+            "values": [
+              {
+                "id": "input",
+                "label": {
+                  "en": "Input registers",
+                  "nl": "Input-registers"
+                }
+              },
+              {
+                "id": "holding",
+                "label": {
+                  "en": "Holding registers",
+                  "nl": "Holding-registers"
+                }
+              },
+              {
+                "id": "both",
+                "label": {
+                  "en": "Both",
+                  "nl": "Beide"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "registers",
+            "type": "number",
+            "title": {
+              "en": "Registers read",
+              "nl": "Gelezen registers"
+            },
+            "example": 125
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "value_changed",
+        "title": {
+          "en": "A value changed",
+          "nl": "Een waarde is veranderd"
+        },
+        "titleFormatted": {
+          "en": "[[value]] changed",
+          "nl": "[[value]] is veranderd"
+        },
+        "hint": {
+          "en": "Fires when the chosen value differs from the previous reading.",
+          "nl": "Gaat af wanneer de gekozen waarde verschilt van de vorige uitlezing."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "autocomplete",
+            "name": "value",
+            "title": {
+              "en": "Value",
+              "nl": "Waarde"
+            },
+            "placeholder": {
+              "en": "Choose a value",
+              "nl": "Kies een waarde"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "New value",
+              "nl": "Nieuwe waarde"
+            },
+            "example": 1250
+          },
+          {
+            "name": "previous",
+            "type": "number",
+            "title": {
+              "en": "Previous value",
+              "nl": "Vorige waarde"
+            },
+            "example": 980
+          },
+          {
+            "name": "difference",
+            "type": "number",
+            "title": {
+              "en": "Difference",
+              "nl": "Verschil"
+            },
+            "example": 270
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Name",
+              "nl": "Naam"
+            },
+            "example": "Battery Power charge"
+          }
+        ]
+      },
+      {
+        "id": "eps_activated",
+        "title": {
+          "en": "Backup became active (grid down)",
+          "nl": "Noodstroom werd actief (net weg)"
+        },
+        "hint": {
+          "en": "The grid failed and the inverter now feeds the EPS output itself (system mode 7 or 8).",
+          "nl": "Het net is uitgevallen en de omvormer voedt de EPS-uitgang nu zelf (systeemmodus 7 of 8)."
+        },
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "System mode",
+              "nl": "Systeemmodus"
+            },
+            "example": "EPS / noodstroom (batterij)"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ]
+      },
+      {
+        "id": "eps_deactivated",
+        "title": {
+          "en": "Backup ended (grid back)",
+          "nl": "Noodstroom beëindigd (net terug)"
+        },
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "System mode",
+              "nl": "Systeemmodus"
+            },
+            "example": "Normaal (PV + batterij, net)"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ]
+      },
+      {
+        "id": "eps_power_changed",
+        "title": {
+          "en": "EPS power changed",
+          "nl": "EPS-vermogen is veranderd"
+        },
+        "tokens": [
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "EPS power (W)",
+              "nl": "EPS-vermogen (W)"
+            },
+            "example": 250
+          }
+        ],
+        "hint": {
+          "en": "Only power produced by the inverter itself is reported; while the grid is present the EPS output is fed from the grid and reads 0 W.",
+          "nl": "Alleen vermogen dat de omvormer zelf levert wordt gemeld; zolang het net er is, wordt de EPS-uitgang via het net gevoed en staat dit op 0 W."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          }
+        ]
+      },
+      {
+        "id": "custom_value_changed",
+        "title": {
+          "en": "Extra register value changed",
+          "nl": "Waarde van extra register is veranderd"
+        },
+        "titleFormatted": {
+          "en": "Value of [[register]] changed",
+          "nl": "Waarde van [[register]] is veranderd"
+        },
+        "hint": {
+          "en": "Leave the register empty to trigger on any extra register.",
+          "nl": "Laat het register leeg om op elk extra register te reageren."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=growatt_sph"
+          },
+          {
+            "type": "autocomplete",
+            "name": "register",
+            "title": {
+              "en": "Register",
+              "nl": "Register"
+            },
+            "placeholder": {
+              "en": "Choose an extra register",
+              "nl": "Kies een extra register"
+            },
+            "required": false
+          }
+        ],
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Name",
+              "nl": "Naam"
+            },
+            "example": "EPS L2 vermogen"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Value",
+              "nl": "Waarde"
+            },
+            "example": 123.4
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "title": {
+              "en": "Unit",
+              "nl": "Eenheid"
+            },
+            "example": "W"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Growatt home battery",
+        "nl": "Growatt thuisbatterij"
+      },
+      "class": "battery",
+      "capabilities": [
+        "measure_power",
+        "measure_battery",
+        "meter_power.charged",
+        "meter_power.discharged",
+        "measure_temperature",
+        "measure_voltage"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "decimals": 0,
+          "title": {
+            "en": "Battery power (+ charge / − discharge)",
+            "nl": "Batterijvermogen (+ laden / − ontladen)"
+          }
+        },
+        "meter_power.charged": {
+          "decimals": 1,
+          "title": {
+            "en": "Total charged",
+            "nl": "Totaal geladen"
+          }
+        },
+        "meter_power.discharged": {
+          "decimals": 1,
+          "title": {
+            "en": "Total discharged",
+            "nl": "Totaal ontladen"
+          }
+        },
+        "measure_temperature": {
+          "title": {
+            "en": "Battery temperature",
+            "nl": "Batterijtemperatuur"
+          }
+        },
+        "measure_voltage": {
+          "decimals": 1,
+          "title": {
+            "en": "Battery voltage",
+            "nl": "Batterijspanning"
+          }
+        }
+      },
+      "energy": {
+        "homeBattery": true,
+        "meterPowerImportedCapability": "meter_power.charged",
+        "meterPowerExportedCapability": "meter_power.discharged"
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/growatt_battery/assets/images/small.png",
+        "large": "/drivers/growatt_battery/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "growatt_battery"
+    },
+    {
+      "name": {
+        "en": "Growatt SPH + battery",
+        "nl": "Growatt SPH + batterij"
+      },
+      "class": "solarpanel",
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ],
+        "meterPowerExportedCapability": "meter_power.pv_total"
+      },
+      "capabilities": [
+        "growatt_onoff",
+        "measure_power",
+        "measure_power.input",
+        "measure_power.gridoutput",
+        "measure_power.pv1input",
+        "measure_power.pv2input",
+        "measure_current.phase1",
+        "measure_current.phase2",
+        "measure_current.phase3",
+        "measure_temperature.invertor",
+        "measure_temperature.battery",
+        "meter_power",
+        "meter_power.daily",
+        "meter_power.pv1TodayEnergy",
+        "meter_power.pv1TotalEnergy",
+        "meter_power.pv2TodayEnergy",
+        "meter_power.pv2TotalEnergy",
+        "battery",
+        "measure_battery",
+        "batterysoh",
+        "measure_power.batt_charge",
+        "measure_power.batt_discharge",
+        "batterystatus",
+        "batterycycles",
+        "measure_voltage.meter",
+        "measure_voltage.battery",
+        "exportlimitenabled",
+        "exportlimitpowerrate",
+        "priority",
+        "measure_power.houseload",
+        "measure_power.import",
+        "measure_power.export",
+        "meter_power.today_grid_import",
+        "meter_power.today_grid_export",
+        "meter_power.today_batt_output",
+        "meter_power.today_batt_input",
+        "meter_power.today_load",
+        "batterymaxsoc",
+        "batteryminsoc",
+        "batteryminsoclf",
+        "gfdischargerate",
+        "bfchargerate",
+        "gridfirst1",
+        "gridfirst2",
+        "gridfirst3",
+        "battfirst1",
+        "battfirst2",
+        "battfirst3",
+        "battacchargeswitch",
+        "measure_power.grid_net",
+        "measure_power.battery_net",
+        "inverter_clock",
+        "eps_active",
+        "eps_mode",
+        "measure_power.eps",
+        "eps_load",
+        "measure_frequency.eps",
+        "measure_power.eps_l1",
+        "measure_power.eps_l2",
+        "measure_power.eps_l3",
+        "measure_voltage.eps",
+        "measure_voltage.eps_l2",
+        "measure_voltage.eps_l3",
+        "measure_current.eps",
+        "measure_current.eps_l2",
+        "measure_current.eps_l3",
+        "measure_power.ac_output",
+        "meter_power.pv_total"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "decimals": 0,
+          "title": {
+            "en": "Solar power (Homey Energy)",
+            "nl": "Zonne-energie (Homey Energy)"
+          }
+        },
+        "measure_power.input": {
+          "decimals": 0,
+          "title": {
+            "en": "Solar input",
+            "de": "Solarer Eingang"
+          }
+        },
+        "measure_power.pv1input": {
+          "decimals": 0,
+          "title": {
+            "en": "PV1 input",
+            "de": "PV-Strang 1 Eingang"
+          }
+        },
+        "measure_power.pv2input": {
+          "decimals": 0,
+          "title": {
+            "en": "PV2 input",
+            "de": "PV-Strang 2 Eingang"
+          }
+        },
+        "measure_power.gridoutput": {
+          "decimals": 0,
+          "title": {
+            "en": "Grid output",
+            "de": "Netzexport"
+          }
+        },
+        "measure_current.phase1": {
+          "title": {
+            "en": "AC Current phase1",
+            "de": "AC-Strom Phase 1"
+          }
+        },
+        "measure_current.phase2": {
+          "title": {
+            "en": "AC Current phase2",
+            "de": "AC-Strom Phase 2"
+          }
+        },
+        "measure_current.phase3": {
+          "title": {
+            "en": "AC Current phase3",
+            "de": "AC-Strom Phase 3"
+          }
+        },
+        "measure_temperature.invertor": {
+          "title": {
+            "en": "Heatsink temperature",
+            "nl": "Heatsink temperatuur",
+            "de": "Kühlkörpertemperatur"
+          },
+          "decimals": 2
+        },
+        "measure_temperature.battery": {
+          "title": {
+            "en": "Battery temperature",
+            "de": "Batterietemperatur"
+          },
+          "decimals": 2
+        },
+        "meter_power": {
+          "title": {
+            "en": "Total Yield",
+            "nl": "Totale opbrengst",
+            "de": "Gesamtertrag"
+          },
+          "decimals": 1
+        },
+        "meter_power.pv1TotalEnergy": {
+          "title": {
+            "en": "Total PV1 Yield",
+            "nl": "Totale PV1 opbrengst",
+            "de": "Gesamtertrag PV-Strang 1"
+          },
+          "decimals": 1
+        },
+        "meter_power.pv2TotalEnergy": {
+          "title": {
+            "en": "Total PV2 Yield",
+            "nl": "Totale PV2 opbrengst",
+            "de": "Gesamtertrag PV-Strang 2"
+          },
+          "decimals": 1
+        },
+        "meter_power.daily": {
+          "title": {
+            "en": "Total Day Yield",
+            "nl": "Totale dag opbrengst",
+            "de": "Tagesgesamtertrag"
+          },
+          "decimals": 1,
+          "icon": "/assets/total_yield.svg"
+        },
+        "meter_power.pv1TodayEnergy": {
+          "title": {
+            "en": "Total PV1 Day Yield",
+            "nl": "Totale PV1 dag opbrengst",
+            "de": "Tagesgesamtertrag PV-Strang 1"
+          },
+          "decimals": 1,
+          "icon": "/assets/total_yield.svg"
+        },
+        "meter_power.pv2TodayEnergy": {
+          "title": {
+            "en": "Total PV2 Day Yield",
+            "nl": "Totale PV2 dag opbrengst",
+            "de": "Tagesgesamtertrag PV-Strang 2"
+          },
+          "decimals": 1,
+          "icon": "/assets/total_yield.svg"
+        },
+        "measure_power.batt_discharge": {
+          "decimals": 0,
+          "title": {
+            "en": "Battery Power discharge",
+            "de": "Batterieentladeleistung"
+          }
+        },
+        "measure_power.batt_charge": {
+          "decimals": 0,
+          "title": {
+            "en": "Battery Power charge",
+            "de": "Batterieladeleistung"
+          }
+        },
+        "measure_power.houseload": {
+          "decimals": 1,
+          "title": {
+            "en": "House load",
+            "de": "Hauslast"
+          }
+        },
+        "measure_power.import": {
+          "decimals": 1,
+          "title": {
+            "en": "Imported from grid"
+          }
+        },
+        "measure_power.export": {
+          "decimals": 1,
+          "title": {
+            "en": "Exported to grid"
+          }
+        },
+        "measure_voltage.meter": {
+          "title": {
+            "en": "Meter AC Voltage",
+            "de": "Zähler AC-Spannung"
+          }
+        },
+        "measure_voltage.battery": {
+          "title": {
+            "en": "Battery Voltage",
+            "de": "Batteriespannung"
+          }
+        },
+        "meter_power.today_grid_import": {
+          "title": {
+            "en": "Grid Import Day Yield",
+            "de": "Netztagesimport"
+          },
+          "units": {
+            "en": "kWh"
+          },
+          "decimals": 1,
+          "icon": "/assets/total_yield.svg"
+        },
+        "meter_power.today_grid_export": {
+          "title": {
+            "en": "Grid Export Day Yield",
+            "de": "Netztagesexport"
+          },
+          "units": {
+            "en": "kWh"
+          },
+          "decimals": 1,
+          "icon": "/assets/total_yield.svg"
+        },
+        "meter_power.today_batt_output": {
+          "title": {
+            "en": "Battery Output Day Yield",
+            "de": "Tagesgesamtentladung der Batterie"
+          },
+          "units": {
+            "en": "kWh"
+          },
+          "decimals": 1,
+          "icon": "/assets/total_yield.svg"
+        },
+        "meter_power.today_batt_input": {
+          "title": {
+            "en": "Battery Input Day Yield",
+            "de": "Tagesgesamtladung der Batterie"
+          },
+          "units": {
+            "en": "kWh"
+          },
+          "decimals": 1,
+          "icon": "/assets/total_yield.svg"
+        },
+        "meter_power.today_load": {
+          "title": {
+            "en": "Load Day Yield",
+            "de": "Tagesgesamtverbrauch"
+          },
+          "units": {
+            "en": "kWh"
+          },
+          "decimals": 1,
+          "icon": "/assets/total_yield.svg"
+        },
+        "measure_power.eps": {
+          "decimals": 0,
+          "title": {
+            "en": "EPS power (total)",
+            "nl": "EPS-vermogen (totaal)"
+          }
+        },
+        "measure_voltage.eps": {
+          "decimals": 1,
+          "title": {
+            "en": "EPS voltage L1",
+            "nl": "EPS-spanning L1"
+          }
+        },
+        "measure_current.eps": {
+          "decimals": 1,
+          "title": {
+            "en": "EPS current L1",
+            "nl": "EPS-stroom L1"
+          }
+        },
+        "measure_frequency.eps": {
+          "decimals": 2,
+          "title": {
+            "en": "EPS frequency",
+            "nl": "EPS-frequentie"
+          }
+        },
+        "measure_power.eps_l1": {
+          "decimals": 0,
+          "title": {
+            "en": "EPS power L1",
+            "nl": "EPS-vermogen L1"
+          }
+        },
+        "measure_power.eps_l2": {
+          "decimals": 0,
+          "title": {
+            "en": "EPS power L2",
+            "nl": "EPS-vermogen L2"
+          }
+        },
+        "measure_power.eps_l3": {
+          "decimals": 0,
+          "title": {
+            "en": "EPS power L3",
+            "nl": "EPS-vermogen L3"
+          }
+        },
+        "measure_voltage.eps_l2": {
+          "decimals": 1,
+          "title": {
+            "en": "EPS voltage L2",
+            "nl": "EPS-spanning L2"
+          }
+        },
+        "measure_voltage.eps_l3": {
+          "decimals": 1,
+          "title": {
+            "en": "EPS voltage L3",
+            "nl": "EPS-spanning L3"
+          }
+        },
+        "measure_current.eps_l2": {
+          "decimals": 1,
+          "title": {
+            "en": "EPS current L2",
+            "nl": "EPS-stroom L2"
+          }
+        },
+        "measure_current.eps_l3": {
+          "decimals": 1,
+          "title": {
+            "en": "EPS current L3",
+            "nl": "EPS-stroom L3"
+          }
+        },
+        "measure_power.grid_net": {
+          "decimals": 0,
+          "title": {
+            "en": "Grid (+ import / − export)",
+            "nl": "Net (+ afname / − teruglevering)"
+          }
+        },
+        "measure_power.battery_net": {
+          "decimals": 0,
+          "title": {
+            "en": "Battery (+ charge / − discharge)",
+            "nl": "Batterij (+ laden / − ontladen)"
+          }
+        },
+        "measure_power.ac_output": {
+          "decimals": 0,
+          "title": {
+            "en": "Inverter AC output",
+            "nl": "AC-uitgang omvormer"
+          }
+        },
+        "meter_power.pv_total": {
+          "decimals": 1,
+          "title": {
+            "en": "Total PV yield",
+            "nl": "Totale PV-opbrengst"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/growatt_sph/assets/images/small.png",
+        "large": "/drivers/growatt_sph/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "start"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Inverter settings",
+            "de": "Wechselrichtereinstellungen"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "value": "0.0.0.0",
+              "label": {
+                "en": "IP Address",
+                "de": "IP-Adresse"
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "value": 1502,
+              "step": 1,
+              "label": {
+                "en": "Port",
+                "de": "Port"
+              }
+            },
+            {
+              "id": "maxpeakpower",
+              "type": "number",
+              "value": 0,
+              "step": 1,
+              "label": {
+                "en": "Max peak power in W"
+              }
+            },
+            {
+              "id": "id",
+              "type": "number",
+              "value": 1,
+              "step": 1,
+              "attr": {
+                "min": 0,
+                "max": 50
+              },
+              "label": {
+                "en": "Inverter ID",
+                "nl": "Inverter ID",
+                "de": "Wechselrichter-ID"
+              }
+            },
+            {
+              "id": "pollinginterval",
+              "type": "number",
+              "value": 60,
+              "min": 10,
+              "label": {
+                "en": "Polling interval"
+              }
+            },
+            {
+              "id": "three_phase",
+              "type": "checkbox",
+              "value": true,
+              "label": {
+                "en": "Three-phase model (TL3)",
+                "nl": "Driefasenmodel (TL3)"
+              },
+              "hint": {
+                "en": "Also read EPS L2 and L3 and show the total EPS power.",
+                "nl": "Lees ook EPS L2 en L3 uit en toon het totale EPS-vermogen."
+              }
+            },
+            {
+              "id": "solar_power_source",
+              "type": "dropdown",
+              "value": "pv",
+              "label": {
+                "en": "Solar power in Homey Energy",
+                "nl": "Zonne-energie in Homey Energy"
+              },
+              "hint": {
+                "en": "PV input avoids double counting when the 'Growatt home battery' device is added. AC output is the original behaviour (includes battery discharge).",
+                "nl": "PV-opbrengst voorkomt dubbeltelling als je het apparaat 'Growatt thuisbatterij' toevoegt. AC-uitgang is het oorspronkelijke gedrag (inclusief batterijontlading)."
+              },
+              "values": [
+                {
+                  "id": "pv",
+                  "label": {
+                    "en": "PV input (recommended)",
+                    "nl": "PV-opbrengst (aanbevolen)"
+                  }
+                },
+                {
+                  "id": "ac",
+                  "label": {
+                    "en": "Inverter AC output (original)",
+                    "nl": "AC-uitgang omvormer (origineel)"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Extra registers (read only)",
+            "nl": "Extra registers (alleen lezen)"
+          },
+          "children": [
+            {
+              "id": "custom_registers",
+              "type": "textarea",
+              "value": "# naam ; input|holding ; adres ; type ; factor ; eenheid\n# Voorbeeld:\n# EPS power factor ; input ; 1081 ; UINT16 ; 0.1 ;\n",
+              "label": {
+                "en": "Extra registers",
+                "nl": "Extra registers"
+              },
+              "hint": {
+                "en": "One register per line: name ; input|holding ; address ; type (UINT16, INT16, UINT32, INT32) ; factor (e.g. 0.1) ; unit. Lines starting with # are ignored. Each register becomes a value on the device that you can use in flows.",
+                "nl": "Eén register per regel: naam ; input|holding ; adres ; type (UINT16, INT16, UINT32, INT32) ; factor (bv. 0.1) ; eenheid. Regels die met # beginnen worden genegeerd. Elk register wordt een waarde op het apparaat die je in flows kunt gebruiken."
+              }
+            }
+          ]
+        }
+      ],
+      "id": "growatt_sph"
+    }
+  ],
+  "capabilities": {
+    "battacchargeswitch": {
+      "type": "enum",
+      "title": {
+        "en": "Batt AC charge switch",
+        "nl": "Batterij AC laadschakelaar",
+        "de": "Netzladung der Batterie"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/onoff.svg",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "Disabled",
+            "nl": "Uitgeschakeld",
+            "de": "Deaktiviert"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "Enabled",
+            "nl": "Ingeschakeld",
+            "de": "Aktiviert"
+          }
+        },
+        {
+          "id": "100",
+          "title": {
+            "en": "Enabled",
+            "nl": "Ingeschakeld",
+            "de": "Aktiviert"
+          }
+        }
+      ]
+    },
+    "battery": {
+      "type": "number",
+      "title": {
+        "en": "Battery",
+        "nl": "Accuniveau",
+        "de": "Batteriestand"
+      },
+      "insights": false,
+      "icon": "/assets/battery.svg",
+      "units": {
+        "en": "%"
+      },
+      "min": 0,
+      "max": 100,
+      "desc": {
+        "en": "Battery charge in percentage (%)",
+        "nl": "Accuniveau in procenten (%)",
+        "de": "Batteriestand in Prozent (%)"
+      },
+      "chartType": "spline",
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "batterycycles": {
+      "type": "number",
+      "title": {
+        "en": "Battery cycle count",
+        "de": "Anzahl der Batteriezyklen"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/operational_status.svg",
+      "decimals": 0
+    },
+    "batterymaxsoc": {
+      "type": "number",
+      "title": {
+        "en": "Battery Upper Capacity",
+        "de": "Maximaler Batteriestand"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/battery.svg",
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "batteryminsoc": {
+      "type": "number",
+      "title": {
+        "en": "Battery Minimum Capacity",
+        "de": "Minimaler Batteriestand"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/battery.svg",
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    "batteryminsoclf": {
+      "type": "number",
+      "title": {
+        "en": "Battery Minimum Capacity Load First",
+        "de": "Minimaler Batteriestand Load First"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/battery.svg",
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    "batterysoh": {
+      "type": "number",
+      "title": {
+        "en": "Battery Health",
+        "nl": "Batterij SoH",
+        "de": "Batteriezustand"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 1,
+      "uiComponent": "sensor",
+      "icon": "/assets/battery.svg",
+      "units": {
+        "en": "%",
+        "nl": "%"
+      }
+    },
+    "batterystatus": {
+      "type": "number",
+      "title": {
+        "en": "Battery status",
+        "de": "Batteriestatus"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/operational_status.svg",
+      "decimals": 0
+    },
+    "battfirst1": {
+      "type": "string",
+      "title": {
+        "en": "Battery 1st, Time slot 1",
+        "de": "Batterie zuerst, Zeitfenster 1:"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/clock.svg"
+    },
+    "battfirst2": {
+      "type": "string",
+      "title": {
+        "en": "Battery 1st, Time slot 2",
+        "de": "Batterie zuerst, Zeitfenster 2:"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/clock.svg"
+    },
+    "battfirst3": {
+      "type": "string",
+      "title": {
+        "en": "Battery 1st, Time slot 3",
+        "de": "Batterie zuerst, Zeitfenster 3:"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/clock.svg"
+    },
+    "bfchargerate": {
+      "type": "number",
+      "title": {
+        "en": "Battery First Charge Rate",
+        "nl": "Batterij Eerst Laadsnelheid",
+        "de": "Batterie Zuerst Ladungsrate"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/power_drawn.svg",
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    "eps_active": {
+      "type": "boolean",
+      "title": {
+        "en": "Backup active (grid down)",
+        "nl": "Noodstroom actief (net weg)"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Backup active (grid down)",
+        "nl": "Noodstroom actief (net weg)"
+      },
+      "insightsTitleFalse": {
+        "en": "Grid present",
+        "nl": "Net aanwezig"
+      },
+      "uiComponent": "sensor",
+      "icon": "/assets/eps.svg"
+    },
+    "eps_load": {
+      "type": "number",
+      "title": {
+        "en": "EPS load",
+        "nl": "EPS-belasting"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 1,
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "uiComponent": "sensor",
+      "icon": "/assets/eps.svg"
+    },
+    "eps_mode": {
+      "type": "string",
+      "title": {
+        "en": "System mode",
+        "nl": "Systeemmodus"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/operational_status.svg"
+    },
+    "exportlimitenabled": {
+      "type": "enum",
+      "title": {
+        "en": "Set export limit",
+        "de": "Exportbeschränkung"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": true,
+      "icon": "/assets/onoff.svg",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "Enabled"
+          }
+        }
+      ]
+    },
+    "exportlimitpowerrate": {
+      "type": "number",
+      "title": {
+        "en": "Export limit %",
+        "de": "Setze Exportbeschränkung"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": true,
+      "insights": true,
+      "icon": "/assets/limit.svg",
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "step": 0.1
+    },
+    "gfdischargerate": {
+      "type": "number",
+      "title": {
+        "en": "Grid First Battery Discharge Rate",
+        "nl": "Net Eerst Batterij Ontlaadsnelheid",
+        "de": "Netz Erste Batterie Entladungsrate"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/power_drawn.svg",
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    "gridfirst1": {
+      "type": "string",
+      "title": {
+        "en": "Grid 1st, Time slot 1",
+        "de": "Netz zuerst, Zeitfenster 1:"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/clock.svg"
+    },
+    "gridfirst2": {
+      "type": "string",
+      "title": {
+        "en": "Grid 1st, Time slot 2",
+        "de": "Netz zuerst, Zeitfenster 2:"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/clock.svg"
+    },
+    "gridfirst3": {
+      "type": "string",
+      "title": {
+        "en": "Grid 1st, Time slot 3",
+        "de": "Netz zuerst, Zeitfenster 3:"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/clock.svg"
+    },
+    "gridfirstdischargepowerrate": {
+      "type": "number",
+      "title": {
+        "en": "Grid First discharge power rate"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/power_drawn.svg",
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "min": 1,
+      "max": 100,
+      "step": 1
+    },
+    "growatt_custom": {
+      "type": "number",
+      "title": {
+        "en": "Extra register",
+        "nl": "Extra register"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 2,
+      "uiComponent": "sensor",
+      "icon": "/assets/volt.svg"
+    },
+    "growatt_onoff": {
+      "type": "enum",
+      "title": {
+        "en": "Inverter State",
+        "de": "Wechselrichterstatus",
+        "nl": "Omvormerstatus"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/onoff.svg",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "Off",
+            "de": "Aus",
+            "nl": "Uit"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "On",
+            "de": "An",
+            "nl": "Aan"
+          }
+        }
+      ]
+    },
+    "growattstatus": {
+      "type": "enum",
+      "title": {
+        "en": "Inverter state",
+        "da": "Inverterstatus",
+        "de": "Wechselrichterstatus",
+        "es": "Estado del inversor",
+        "fr": "État de l’onduleur",
+        "it": "Stato dell’inverter",
+        "ko": "인버터 상태",
+        "nl": "Omvormerstatus",
+        "no": "Inverterstatus",
+        "pl": "Stan falownika",
+        "sv": "Växelriktarstatus"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/onoff.svg",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "Off",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Apagado",
+            "fr": "Arrêt",
+            "it": "Spento",
+            "ko": "꺼짐",
+            "nl": "Uit",
+            "no": "Av",
+            "pl": "Wyłączony",
+            "sv": "Av"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "On",
+            "da": "Til",
+            "de": "An",
+            "es": "Encendido",
+            "fr": "Marche",
+            "it": "Acceso",
+            "ko": "켜짐",
+            "nl": "Aan",
+            "no": "På",
+            "pl": "Włączony",
+            "sv": "På"
+          }
+        }
+      ]
+    },
+    "inverter_clock": {
+      "type": "string",
+      "title": {
+        "en": "Inverter clock",
+        "nl": "Klok omvormer"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/clock.svg"
+    },
+    "measure_current": {
+      "type": "number",
+      "title": {
+        "en": "Current",
+        "nl": "Stroom",
+        "de": "Strom"
+      },
+      "units": {
+        "en": "A"
+      },
+      "insights": true,
+      "desc": {
+        "en": "Electric current (A)",
+        "nl": "Elektrische stroom (A)",
+        "de": "Elektrischer Strom (A)"
+      },
+      "chartType": "stepLine",
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "measure_power": {
+      "type": "number",
+      "title": {
+        "en": "Power",
+        "nl": "Vermogen",
+        "de": "Leistung"
+      },
+      "units": {
+        "en": "W"
+      },
+      "insights": true,
+      "desc": {
+        "en": "Power in watt (W)",
+        "nl": "Vermogen in watt (W)",
+        "de": "Leistung in Watt (W)"
+      },
+      "chartType": "stepLine",
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "measure_temperature": {
+      "type": "number",
+      "title": {
+        "en": "Temperature",
+        "nl": "Temperatuur",
+        "de": "Temperatur"
+      },
+      "units": {
+        "en": "°C"
+      },
+      "insights": true,
+      "desc": {
+        "en": "Temperature in degrees Celsius (°C)",
+        "nl": "Temperatuur in graden Celsius (°C)",
+        "de": "Temperatur in Grad Celsius (°C)"
+      },
+      "decimals": 2,
+      "chartType": "spline",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "measure_voltage": {
+      "type": "number",
+      "title": {
+        "en": "Voltage",
+        "nl": "Voltage",
+        "de": "Spannung"
+      },
+      "units": {
+        "en": "V"
+      },
+      "desc": {
+        "en": "Voltage (V)",
+        "nl": "Voltage (V)",
+        "de": "Spannung (V)"
+      },
+      "insights": true,
+      "chartType": "stepLine",
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "meter_power": {
+      "type": "number",
+      "title": {
+        "en": "Total Yield",
+        "nl": "Totale opbrengst",
+        "de": "Gesamtertrag"
+      },
+      "decimals": 2,
+      "units": {
+        "en": "kWh"
+      },
+      "desc": {
+        "en": "Energy usage in kilowatt-hour (kWh)",
+        "nl": "Energie verbruik in kilowattuur (kWh)",
+        "de": "Verbrauchte Energie in Kilowattstunden (kWh)"
+      },
+      "chartType": "spline",
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/total_yield.svg"
+    },
+    "ongridgridfirststopsoc": {
+      "type": "number",
+      "title": {
+        "en": "Stop Discharge soc when Grid 1st, grid"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/battery.svg",
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "min": 1,
+      "max": 100,
+      "step": 1
+    },
+    "outputmaxpowerlimited": {
+      "type": "number",
+      "title": {
+        "en": "Output max power limited",
+        "de": "Maximale Ausgangsleistung begrenzt"
+      },
+      "units": {
+        "en": "W"
+      },
+      "insights": true,
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "priority": {
+      "type": "enum",
+      "title": {
+        "en": "Priority",
+        "de": "Priorität"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "icon": "/assets/priority.svg",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "Load First",
+            "de": "Last zuerst"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "Battery First",
+            "de": "Batterie zuerst"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "Grid First",
+            "de": "Netz zuerst"
+          }
+        }
+      ]
+    },
+    "realoutputpercentage": {
+      "type": "number",
+      "title": {
+        "en": "real output power",
+        "de": "Reale Ausgangsleistung"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "uiQuickAction": false,
+      "insights": true,
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "decimals": 0,
+      "min": 0,
+      "max": 100
+    }
+  }
+}
