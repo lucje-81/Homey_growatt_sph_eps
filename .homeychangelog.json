@@ -1,4 +1,8 @@
 {
+  "1.6.1": {
+    "en": "Author details updated",
+    "nl": "Auteursgegevens bijgewerkt"
+  },
   "1.6.0": {
     "en": "New 'Growatt home battery' device for Homey Energy; solar power from PV input to avoid double counting",
     "nl": "Nieuw apparaat 'Growatt thuisbatterij' voor Homey Energy; zonne-energie uit PV-opbrengst om dubbeltelling te vermijden"

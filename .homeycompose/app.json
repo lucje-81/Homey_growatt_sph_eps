@@ -1,6 +1,6 @@
 {
   "id": "growatt.sph.eps",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "compatibility": ">=12.13.0",
   "sdk": 3,
   "brandColor": "#f5a623",
@@ -46,8 +46,8 @@
     "large": "/assets/images/large.jpg"
   },
   "author": {
-    "name": "Growatt EPS app",
-    "email": "growatt-eps@example.com"
+    "name": "Luc Van Laer",
+    "email": "luc.van_laer@yahoo.com"
   },
   "contributors": {
     "developers": [
