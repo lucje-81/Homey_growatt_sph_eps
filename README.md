@@ -1,147 +1,155 @@
-# Growatt SPH + EPS (Modbus TCP) – Homey-app
+# Growatt SPH + EPS (Modbus TCP) – Homey App
 
-Homey Pro-app die **alleen** met een Growatt SPH-hybride omvormer (met batterij) praat via Modbus TCP.
-Gebaseerd op de Growatt-code uit [biemond/solaredge.modbus](https://github.com/biemond/solaredge.modbus) van Edwin Biemond (GPL v3), uitgekleed tot enkel Growatt SPH en uitgebreid met:
+Homey Pro app that talks **only** to a Growatt SPH hybrid inverter (with battery) over Modbus TCP.
+Based on the Growatt code from [biemond/solaredge.modbus](https://github.com/biemond/solaredge.modbus) by Edwin Biemond (GPL v3), stripped down to Growatt SPH only and extended with:
 
-1. **EPS-uitlezing** (noodstroom-/back-upuitgang)
-2. **Eigen extra registers**: alleen lezen, en bruikbaar in flows
+1. **EPS readout** (emergency power / backup output)
+2. **Your own extra registers**: read-only and usable in flows
+3. **Register scan** to find out which register holds a value
+4. **Signed grid and battery power** for dashboards, and "value changed" flow cards
+5. A separate **Growatt home battery** device for Homey Energy
 
-De app heeft een eigen app-id (`growatt.sph.eps`), dus hij kan naast de originele app geïnstalleerd staan.
-Let op: veel Growatt-dongles/datalogger-modules aanvaarden maar één Modbus TCP-client tegelijk. Gebruik dus niet beide apps tegelijk voor dezelfde omvormer.
+The app has its own app ID (`growatt.sph.eps`), so it can be installed next to the original app.
+Note: many Growatt dongles/datalogger modules accept only one Modbus TCP client at a time. Don't use both apps for the same inverter at the same time.
 
-## Wat de app uitleest
+## What the app reads
 
-Alles wat Edwins driver "Growatt + Battery" ook deed (PV, net, batterij, huisverbruik, prioriteit, tijdsloten, ...), plus de bediening via flows (prioriteit, export-limiet, SOC-grenzen, AC-laden, tijdsync).
+Everything Edwin's "Growatt + Battery" driver did (PV, grid, battery, house load, priority, time slots, ...), plus control via flows (priority, export limit, SoC limits, AC charging, clock sync).
 
-### EPS (nieuw)
+### EPS (new)
 
-| Waarde op het apparaat | Register (input, FC04) | Schaal |
+| Value on the device | Register (input, FC04) | Scale |
 |---|---|---|
-| Systeemmodus (tekst) | 1000 | 0 = wachten … 5/6 = normaal, 7/8 = noodstroom |
-| Noodstroom actief (net weg) | 1000 = 7 of 8 | |
-| EPS-vermogen (totaal) | som van L1 + L2 + L3 | W |
-| EPS-vermogen L1 / L2 / L3 | 1070 / 1074 / 1078 (UINT32) | 0,1 W (VA) |
-| EPS-spanning L1 / L2 / L3 | 1068 / 1072 / 1076 | 0,1 V |
-| EPS-stroom L1 | 1069 | 0,1 A |
-| EPS-stroom L2 / L3 | 1073 / 1077 (gedocumenteerd als "No use"; is het register 0, dan berekend als vermogen ÷ spanning) | 0,1 A |
-| EPS-frequentie | 1067 | 0,01 Hz |
-| EPS-belasting | 1080 | 0,1 % (documentatie zegt 1 %, gemeten op SPH 7000TL3 BH-UP: 0,1 %) |
+| System mode (text) | 1000 | 0 = waiting … 5/6 = normal, 7/8 = backup |
+| Backup active (grid down) | 1000 = 7 or 8 | |
+| EPS power (total) | sum of L1 + L2 + L3 | W |
+| EPS power L1 / L2 / L3 | 1070 / 1074 / 1078 (UINT32) | 0.1 W (VA) |
+| EPS voltage L1 / L2 / L3 | 1068 / 1072 / 1076 | 0.1 V |
+| EPS current L1 | 1069 | 0.1 A |
+| EPS current L2 / L3 | 1073 / 1077 (documented as "No use"; if the register is 0, calculated as power ÷ voltage) | 0.1 A |
+| EPS frequency | 1067 | 0.01 Hz |
+| EPS load | 1080 | 0.1 % (the documentation says 1 %, measured on an SPH 7000TL3 BH-UP: 0.1 %) |
 
-Bron: Growatt Inverter Modbus RTU Protocol v1.24 (SPH-registers 1000–1124).
-De waarden voor L2/L3 verschijnen als **Driefasenmodel (TL3)** aanstaat in de apparaatinstellingen (standaard aan).
+Source: Growatt Inverter Modbus RTU Protocol v1.24 (SPH registers 1000–1124).
+The L2/L3 values appear when **Three-phase model (TL3)** is enabled in the device settings (on by default).
 
-**Belangrijk bij SPH BH-UP:** zolang het net aanwezig is, wordt de EPS-uitgang via het net gevoed (bypass).
-De omvormer meet dan wel de spanning, maar frequentie, stroom, vermogen en belasting blijven 0.
-Die waarden zijn alleen gevuld als de omvormer zelf noodstroom levert (net weg, systeemmodus 7/8).
-Gebruik de registerscan (hieronder) om na te gaan of je model het EPS-verbruik ergens anders rapporteert.
+**Important for SPH BH-UP:** as long as the grid is present, the EPS output is fed from the grid (bypass).
+The inverter does measure the voltage, but frequency, current, power and load stay at 0.
+These values are only filled in when the inverter supplies backup power itself (grid down, system mode 7/8).
+Use the register scan (below) to check whether your model reports EPS consumption somewhere else.
 
-### Flowkaarten voor EPS
+### Flow cards for EPS
 
-- **Wanneer**: *Noodstroom werd actief (net weg)* (tag: systeemmodus), *Noodstroom beëindigd (net terug)*, *EPS-vermogen is veranderd* (tag: vermogen)
-- **En**: *Noodstroom is / is niet actief*, *EPS-vermogen is / is niet hoger dan … W*
-- Alle waarden zijn ook beschikbaar als apparaattag in elke flow, en worden gelogd in Insights.
+- **When**: *Backup became active (grid down)* (tag: system mode), *Backup ended (grid back)*, *EPS power changed* (tag: power)
+- **And**: *Backup is / is not active (grid down)*, *EPS power is / is not above … W*
+- All values are also available as device tags in every flow, and are logged in Insights.
 
-## Dashboard en "is veranderd"
+## Dashboard and "value changed"
 
-Twee waarden met teken, ideaal voor een wijzerplaat op een Homey-dashboard (die beweegt live mee, zonder flow):
+Two signed values, ideal for a gauge on a Homey dashboard (it moves live, no flow needed):
 
-| Waarde | Berekening |
+| Value | Calculation |
 |---|---|
-| Net (+ afname / − teruglevering) | Imported from grid − Exported to grid |
-| Batterij (+ laden / − ontladen) | Battery Power charge − Battery Power discharge |
+| Grid (+ import / − export) | Imported from grid − Exported to grid |
+| Battery (+ charge / − discharge) | Battery Power charge − Battery Power discharge |
 
-Flowkaarten voor élke getalwaarde van het apparaat:
-- **Wanneer** *[waarde] is veranderd*. Tags: nieuwe waarde, vorige waarde, verschil, naam.
-- **En** *[waarde] is / is niet veranderd t.o.v. de vorige uitlezing*
+Flow cards for **every** numeric value of the device:
+- **When** *[value] changed*. Tags: new value, previous value, difference, name.
+- **And** *[value] changed / did not change since the previous reading*
 
-## Thuisbatterij in Homey Energy
+## Home battery in Homey Energy
 
-Voeg na de omvormer een tweede apparaat toe: **Growatt thuisbatterij**. Het verschijnt in Homey Energy als thuisbatterij (klasse `battery`, `homeBattery`).
-Het haalt zijn waarden van het omvormer-apparaat (geen extra Modbus-verbinding):
+After the inverter, add a second device: **Growatt home battery**. It shows up in Homey Energy as a home battery (class `battery`, `homeBattery`).
+It takes its values from the inverter device (no extra Modbus connection):
 
-| Waarde | Bron |
+| Value | Source |
 |---|---|
-| Batterijvermogen (+ laden / − ontladen) | Battery Power charge − Battery Power discharge |
-| Batterijniveau | SoC |
-| Totaal geladen / ontladen (kWh) | input-registers 1058 / 1054 |
-| Temperatuur, spanning | batterijtemperatuur en -spanning |
+| Battery power (+ charge / − discharge) | Battery Power charge − Battery Power discharge |
+| Battery level | SoC |
+| Total charged / discharged (kWh) | input registers 1058 / 1054 |
+| Temperature, voltage | battery temperature and voltage |
 
-Om dubbeltelling te vermijden geeft de omvormer standaard de **PV-opbrengst** door als zonne-energie (`measure_power`) en de **totale PV-opbrengst** (PV1 + PV2) als energieteller.
-De AC-uitgang van de omvormer (inclusief batterijontlading) staat apart als *AC-uitgang omvormer*.
-Wil je het oorspronkelijke gedrag, kies dan in de instellingen van de omvormer bij *Zonne-energie in Homey Energy* de optie *AC-uitgang omvormer*.
+To avoid double counting, the inverter by default reports the **PV yield** as solar power (`measure_power`) and the **total PV yield** (PV1 + PV2) as energy meter.
+The inverter's AC output (including battery discharge) is available separately as *Inverter AC output*.
+If you prefer the original behaviour, choose *Inverter AC output (original)* under *Solar power in Homey Energy* in the inverter settings.
 
-## Batterij laden vanuit het net
+## Charging the battery from the grid
 
-Gebruik de kaart **Stel Batterij Eerst in voor de volgende [uren] uren met laadsnelheid [%] en max SoC [%] met AC laden [ ]**.
-Die schrijft laadsnelheid, max SoC, AC laden en tijdslot 1 in één opdracht. Het tijdslot wordt berekend met de **klok van de omvormer** (holding 48/49), niet met die van Homey.
-Op het apparaat zie je *Klok omvormer*: wijkt die af, voer dan de kaart *Synchroniseer omvormerklok* uit.
-Gebruik deze kaart niet samen met *Stel de Prioriteit in op Batterij*: die zet tijdslot 1 op 00:00–23:59.
+Use the card **Set Battery First for the next [hours] hours at charge rate [%] and max SoC [%] with AC charge [ ]**.
+It writes charge rate, max SoC, AC charging and time slot 1 in one command. The time slot is calculated with the **inverter's clock** (holding 48/49), not Homey's.
+The device shows *Inverter clock*: if it is off, run the card *Sync Inverter Clock*.
+Don't combine this card with *Set Priority mode to Battery*: that one sets time slot 1 to 00:00–23:59.
 
-## Extra registers toevoegen
+## Adding extra registers
 
-Open het apparaat → Instellingen → **Extra registers (alleen lezen)**. Zet één register per regel:
+Open the device → Settings → **Extra registers (read only)**. One register per line:
 
 ```
-naam ; input|holding ; adres ; type ; factor ; eenheid
+name ; input|holding ; address ; type ; factor ; unit
 ```
 
-- `input` = input-register (FC04), `holding` = holding-register (FC03)
-- `type`: `UINT16`, `INT16`, `UINT32`, `INT32` (32-bit = 2 registers, hoog woord eerst)
-- `factor`: vermenigvuldiging, bv. `0.1` of `0,01` (aantal decimalen volgt hieruit)
-- `eenheid`: optioneel (W, V, A, Hz, %, ...)
-- regels die met `#` beginnen worden genegeerd
+- `input` = input register (FC04), `holding` = holding register (FC03)
+- `type`: `UINT16`, `INT16`, `UINT32`, `INT32` (32-bit = 2 registers, high word first)
+- `factor`: multiplier, e.g. `0.1` or `0,01` (the number of decimals follows from it)
+- `unit`: optional (W, V, A, Hz, %, ...)
+- lines starting with `#` are ignored
 
-Voorbeeld:
+Example:
 
 ```
 EPS power factor ; input ; 1081 ; UINT16 ; 0.1 ;
-IPM-temperatuur ; input ; 94 ; UINT16 ; 0.1 ; °C
+IPM temperature ; input ; 94 ; UINT16 ; 0.1 ; °C
 ```
 
-Bij het opslaan controleert de app elke regel. Is er een fout, dan krijg je een melding (bv. *Regel 2: type moet UINT16, INT16, UINT32, INT32 zijn*) en wordt niets opgeslagen.
-Elk register wordt een eigen waarde op het apparaat (met Insights). De app schrijft nooit naar deze registers.
+When saving, the app checks every line. If there is an error you get a message (the messages are in Dutch, e.g. *Regel 2: type moet UINT16, INT16, UINT32, INT32 zijn* – "line 2: type must be …") and nothing is saved.
+Each register becomes its own value on the device (with Insights). The app never writes to these registers.
 
-### Flowkaarten voor extra registers
+### Flow cards for extra registers
 
-- **Wanneer**: *Waarde van [register] is veranderd*. Tags: naam, waarde, eenheid. Laat het register leeg om op elk extra register te reageren.
-- **En**: *[register] is / is niet hoger dan [waarde]*, *[register] is / is niet gelijk aan [waarde]*
-- De waarde zelf staat ook als apparaattag ter beschikking (bv. in een logikakaart of melding).
+- **When**: *Value of [register] changed*. Tags: name, value, unit. Leave the register empty to trigger on any extra register.
+- **And**: *[register] is / is not above [value]*, *[register] is / is not equal to [value]*
+- The value itself is also available as a device tag (e.g. in a logic card or notification).
 
-## Registerscan (diagnose)
+## Register scan (diagnostics)
 
-Om te ontdekken in welk register een waarde zit:
+To find out which register holds a value:
 
-1. Maak een flow met de actiekaart **Registerscan uitvoeren** (bij het Growatt-apparaat). Kies een naam (bv. `pc uit`), het bereik (`1000-1124` is het snelst, `Alle bereiken` duurt langer) en input- of holding-registers.
-2. Voer de kaart uit met de knop *Test*. Zet daarna een belasting aan op de EPS-uitgang en voer de kaart opnieuw uit met de naam `pc aan`.
-3. Open in de Homey-app **Instellingen → Apps → Growatt SPH + EPS → Configureren**. Kies scan A en B: de registers die veranderd zijn, worden geel gemarkeerd, met het verschil, de waarde als INT16 en als 32-bit (samen met het volgende register).
-4. Klik op een rij om een regel te krijgen die je bij *Extra registers* kunt plakken. Pas daar naam, type en factor aan.
+1. Create a flow with the action card **Run register scan** (on the Growatt device). Choose a name (e.g. `pc off`), the range (`1000-1124` is fastest, `All ranges` takes longer) and input or holding registers.
+2. Run the card with the *Test* button. Then switch on a load on the EPS output and run the card again with the name `pc on`.
+3. In the Homey app open **Settings → Apps → Growatt SPH + EPS → Configure**. Pick scan A and B: changed registers are highlighted in yellow, with the difference, the value as INT16 and as 32-bit (together with the next register).
+4. Click a row to get a line you can paste into *Extra registers*. Adjust name, type and factor there.
 
-De app bewaart de laatste 6 scans. Tijdens een scan wordt de gewone polling even overgeslagen, omdat veel Growatt-dongles maar één Modbus-verbinding tegelijk aanvaarden. De scan leest alleen en schrijft niets naar de omvormer.
+The app keeps the last 6 scans. During a scan the normal polling is skipped, because many Growatt dongles accept only one Modbus connection at a time. The scan only reads and never writes to the inverter.
 
-## Installeren op je Homey Pro
+## Installing on your Homey Pro
 
-Vereist: Node.js 18+ en een Homey Pro (de app draait lokaal).
+Requirements: Node.js 18+ and a Homey Pro (the app runs locally).
 
 ```bash
 npm install -g homey
-cd growatt-eps
+git clone https://github.com/lucje-81/Homey_growatt_sph_eps.git
+cd Homey_growatt_sph_eps
 npm install
 homey login
-homey app install        # installeert permanent op je Homey
-# of: homey app run      # draait tijdelijk met live logging (handig om te testen)
+homey app install        # installs permanently on your Homey
+# or: homey app run      # runs temporarily with live logging (handy for testing)
 ```
 
-Voeg daarna een apparaat toe: *Growatt SPH + batterij*. Vul het IP-adres van de Growatt-dongle/Modbus-gateway in, de poort (meestal 502) en de Modbus-ID (standaard 1).
+To update later: `git pull`, then `homey app install` again.
 
-## Bestanden
+Then add a device: *Growatt SPH + battery*. Enter the IP address of the Growatt dongle/Modbus gateway, the port (usually 502) and the Modbus ID (default 1).
+For Homey Energy, also add *Growatt home battery*.
 
-- `drivers/growatt_sph/device.ts`: polling, EPS-verwerking, extra registers, flowtriggers
-- `drivers/growatt_sph/driver.ts`: flowvoorwaarden en autocomplete voor extra registers
-- `drivers/growatt.ts`: registerkaart en mapping (Edwins code + EPS-registers)
-- `lib/growatt-modbus.ts`: Modbus-lezen, decoderen (UINT16/INT16/UINT32/INT32), parser voor extra registers, registerscan
-- `settings/index.html`: instellingenpagina om scans te vergelijken
+## Files
 
-## Licentie
+- `drivers/growatt_sph/device.ts`: polling, EPS processing, extra registers, signed values, flow triggers
+- `drivers/growatt_sph/driver.ts`: flow conditions and autocomplete
+- `drivers/growatt_battery/`: home battery device for Homey Energy
+- `drivers/growatt.ts`: register map and mapping (Edwin's code + EPS registers)
+- `lib/growatt-modbus.ts`: Modbus reading, decoding (UINT16/INT16/UINT32/INT32), extra-register parser, register scan
+- `settings/index.html`: settings page to compare scans
 
-GPL v3, net als het origineel. Oorspronkelijke code © Edwin Biemond en bijdragers.
-Gewijzigd: alle niet-Growatt-drivers verwijderd, EPS-registers en flowkaarten toegevoegd, configureerbare extra registers en een registerscan toegevoegd.
+## License
+
+GPL v3, like the original. Original code © Edwin Biemond and contributors.
+Changed: all non-Growatt drivers removed; EPS registers and flow cards, configurable extra registers, register scan, signed power values, "value changed" cards and a home battery device added.
