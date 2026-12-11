@@ -78,7 +78,25 @@
     "measure_current.eps_l2",
     "measure_current.eps_l3",
     "measure_power.ac_output",
-    "meter_power.pv_total"
+    "meter_power.pv_total",
+    "slotenabled.battfirst1",
+    "slotstart.battfirst1",
+    "slotstop.battfirst1",
+    "slotenabled.battfirst2",
+    "slotstart.battfirst2",
+    "slotstop.battfirst2",
+    "slotenabled.battfirst3",
+    "slotstart.battfirst3",
+    "slotstop.battfirst3",
+    "slotenabled.gridfirst1",
+    "slotstart.gridfirst1",
+    "slotstop.gridfirst1",
+    "slotenabled.gridfirst2",
+    "slotstart.gridfirst2",
+    "slotstop.gridfirst2",
+    "slotenabled.gridfirst3",
+    "slotstart.gridfirst3",
+    "slotstop.gridfirst3"
   ],
   "capabilitiesOptions": {
     "measure_power": {
@@ -403,6 +421,114 @@
       "title": {
         "en": "Total PV yield",
         "nl": "Totale PV-opbrengst"
+      }
+    },
+    "slotenabled.battfirst1": {
+      "title": {
+        "en": "Battery First slot 1 enabled",
+        "nl": "Battery First slot 1 actief"
+      }
+    },
+    "slotstart.battfirst1": {
+      "title": {
+        "en": "Battery First slot 1 start",
+        "nl": "Battery First slot 1 begin"
+      }
+    },
+    "slotstop.battfirst1": {
+      "title": {
+        "en": "Battery First slot 1 end",
+        "nl": "Battery First slot 1 einde"
+      }
+    },
+    "slotenabled.battfirst2": {
+      "title": {
+        "en": "Battery First slot 2 enabled",
+        "nl": "Battery First slot 2 actief"
+      }
+    },
+    "slotstart.battfirst2": {
+      "title": {
+        "en": "Battery First slot 2 start",
+        "nl": "Battery First slot 2 begin"
+      }
+    },
+    "slotstop.battfirst2": {
+      "title": {
+        "en": "Battery First slot 2 end",
+        "nl": "Battery First slot 2 einde"
+      }
+    },
+    "slotenabled.battfirst3": {
+      "title": {
+        "en": "Battery First slot 3 enabled",
+        "nl": "Battery First slot 3 actief"
+      }
+    },
+    "slotstart.battfirst3": {
+      "title": {
+        "en": "Battery First slot 3 start",
+        "nl": "Battery First slot 3 begin"
+      }
+    },
+    "slotstop.battfirst3": {
+      "title": {
+        "en": "Battery First slot 3 end",
+        "nl": "Battery First slot 3 einde"
+      }
+    },
+    "slotenabled.gridfirst1": {
+      "title": {
+        "en": "Grid First slot 1 enabled",
+        "nl": "Grid First slot 1 actief"
+      }
+    },
+    "slotstart.gridfirst1": {
+      "title": {
+        "en": "Grid First slot 1 start",
+        "nl": "Grid First slot 1 begin"
+      }
+    },
+    "slotstop.gridfirst1": {
+      "title": {
+        "en": "Grid First slot 1 end",
+        "nl": "Grid First slot 1 einde"
+      }
+    },
+    "slotenabled.gridfirst2": {
+      "title": {
+        "en": "Grid First slot 2 enabled",
+        "nl": "Grid First slot 2 actief"
+      }
+    },
+    "slotstart.gridfirst2": {
+      "title": {
+        "en": "Grid First slot 2 start",
+        "nl": "Grid First slot 2 begin"
+      }
+    },
+    "slotstop.gridfirst2": {
+      "title": {
+        "en": "Grid First slot 2 end",
+        "nl": "Grid First slot 2 einde"
+      }
+    },
+    "slotenabled.gridfirst3": {
+      "title": {
+        "en": "Grid First slot 3 enabled",
+        "nl": "Grid First slot 3 actief"
+      }
+    },
+    "slotstart.gridfirst3": {
+      "title": {
+        "en": "Grid First slot 3 start",
+        "nl": "Grid First slot 3 begin"
+      }
+    },
+    "slotstop.gridfirst3": {
+      "title": {
+        "en": "Grid First slot 3 end",
+        "nl": "Grid First slot 3 einde"
       }
     }
   },

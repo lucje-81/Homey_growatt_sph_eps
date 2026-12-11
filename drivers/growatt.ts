@@ -873,6 +873,23 @@ export class Growatt extends Homey.Device {
     } priority: ${priorityMap[(startTime >> 13) & 0x3] || 'unknown'}`;
   }
 
+  // Time slot as settable parts: enabled (boolean), start and stop (decimal hours, 24 = 23:59)
+  setSlotCapabilities(slot: string, startTime: number, stopTime: number, enabled: number) {
+    this.setCapabilityValue(slot, this.getSlotCapabilityValue(startTime, stopTime, enabled)).catch(this.error);
+    const toHours = (time: number): number => {
+      const hours = ((time >> 8) & 0x1f) + (time & 0xff) / 60;
+      return hours >= 23 + 59 / 60 ? 24 : Math.round(hours * 100) / 100;
+    };
+    const parts: [string, boolean | number][] = [
+      [`slotenabled.${slot}`, enabled === 1],
+      [`slotstart.${slot}`, toHours(startTime)],
+      [`slotstop.${slot}`, toHours(stopTime)],
+    ];
+    for (const [capability, value] of parts) {
+      if (this.hasCapability(capability)) this.setCapabilityValue(capability, value).catch(this.error);
+    }
+  }
+
   processResult(result: Record<string, Measurement>, maxpeakpower: number) {
     const context = { maxpeakpower };
     const slots = ['battfirst1', 'battfirst2', 'battfirst3', 'gridfirst1', 'gridfirst2', 'gridfirst3'];
@@ -910,9 +927,8 @@ export class Growatt extends Homey.Device {
           const startTime = Number(result[startKey].value);
           const stopTime = Number(result[stopKey].value);
           const enabled = Number(result[switchKey].value);
-          const capabilityStr = this.getSlotCapabilityValue(startTime, stopTime, enabled);
-          this.log(`${slot}: `, capabilityStr);
-          this.setCapabilityValue(slot, capabilityStr).catch(this.error);
+          this.log(`${slot}: `, this.getSlotCapabilityValue(startTime, stopTime, enabled));
+          this.setSlotCapabilities(slot, startTime, stopTime, enabled);
         }
       });
 
