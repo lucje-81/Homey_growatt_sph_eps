@@ -279,6 +279,13 @@ class MyGrowattBattery extends Growatt {
     if (this.hasCapability('bfchargerate') === false) {
       await this.addCapability('bfchargerate');
     }
+    // Battery settings, settable from the device page and dashboards (same writes as the flow cards)
+    for (const capability of ['batterymaxsoc', 'batteryminsoc', 'batteryminsoclf', 'gfdischargerate', 'bfchargerate']) {
+      this.registerCapabilityListener(capability, async (value) => {
+        await this.updateControl(capability, Math.round(Number(value)));
+        return value;
+      });
+    }
 
     // Re-order once: removing and re-adding is the only way to change the tile order in Homey
     const reorder = this.getStoreValue('capabilityOrder') !== CAPABILITY_ORDER_VERSION;
