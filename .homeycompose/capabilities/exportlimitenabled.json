@@ -2,24 +2,27 @@
   "type": "enum",
   "title": {
     "en": "Set export limit",
-    "de": "Exportbeschränkung"
+    "de": "Exportbeschränkung",
+    "nl": "Exportlimiet"
   },
   "getable": true,
-  "setable": false,
-  "uiComponent": "sensor",
-  "uiQuickAction": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "uiQuickAction": false,
   "icon": "/assets/onoff.svg",
   "values": [
     {
       "id": "0",
       "title": {
-        "en": "Disabled"
+        "en": "Disabled",
+        "nl": "Uitgeschakeld"
       }
     },
     {
       "id": "1",
       "title": {
-        "en": "Enabled"
+        "en": "Enabled",
+        "nl": "Ingeschakeld"
       }
     }
   ]

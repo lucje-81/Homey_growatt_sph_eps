@@ -286,6 +286,32 @@ class MyGrowattBattery extends Growatt {
         return value;
       });
     }
+    for (const capability of ['priority', 'battacchargeswitch']) {
+      this.registerCapabilityListener(capability, async (value) => {
+        await this.updateControl(capability, Number(value));
+        return value;
+      });
+    }
+
+    // Time slots, each settable as enabled / start / stop (same write as the time slot flow cards)
+    const toTime = (hours: number): string => {
+      const minutes = Math.min(Math.round(Number(hours) * 60), 23 * 60 + 59);
+      return `${Math.floor(minutes / 60)}:${minutes % 60}`;
+    };
+    for (const slot of ['battfirst1', 'battfirst2', 'battfirst3', 'gridfirst1', 'gridfirst2', 'gridfirst3']) {
+      const parts = [`slotenabled.${slot}`, `slotstart.${slot}`, `slotstop.${slot}`];
+      for (const capability of parts) {
+        if (!this.hasCapability(capability)) await this.addCapability(capability).catch(this.error);
+      }
+      this.registerMultipleCapabilityListener(parts, async (values) => {
+        if (slot.startsWith('grid') && Number(this.getCapabilityValue('exportlimitenabled')) === 1) {
+          throw new Error('Grid First time slots cannot be changed while the export limit is enabled');
+        }
+        const get = (capability: string) => (capability in values ? values[capability] : this.getCapabilityValue(capability));
+        const enabled = get(`slotenabled.${slot}`) === true ? 1 : 0;
+        await this.updateControlProfile(slot, toTime(get(`slotstart.${slot}`) ?? 0), toTime(get(`slotstop.${slot}`) ?? 0), enabled);
+      }, 1000);
+    }
 
     // Re-order once: removing and re-adding is the only way to change the tile order in Homey
     const reorder = this.getStoreValue('capabilityOrder') !== CAPABILITY_ORDER_VERSION;
@@ -801,13 +827,13 @@ class MyGrowattBattery extends Growatt {
             this.log(`typeof typedValue: ${typeof typedValue}, value:`, typedValue);
             await Promise.all([
               this.setCapabilityValue(type, typedValue),
-              this.setCapabilityValue('gridfirst1', this.getSlotCapabilityValue(setData[0], setData[1], setData[2])),
-              this.setCapabilityValue('gridfirst2', this.getSlotCapabilityValue(setData[3], setData[4], setData[5])),
-              this.setCapabilityValue('gridfirst3', this.getSlotCapabilityValue(setData[6], setData[7], setData[8])),
-              this.setCapabilityValue('battfirst1', this.getSlotCapabilityValue(setData[20], setData[21], setData[22])),
-              this.setCapabilityValue('battfirst2', this.getSlotCapabilityValue(setData[23], setData[24], setData[25])),
-              this.setCapabilityValue('battfirst3', this.getSlotCapabilityValue(setData[26], setData[27], setData[28])),
             ]);
+            this.setSlotCapabilities('gridfirst1', setData[0], setData[1], setData[2]);
+            this.setSlotCapabilities('gridfirst2', setData[3], setData[4], setData[5]);
+            this.setSlotCapabilities('gridfirst3', setData[6], setData[7], setData[8]);
+            this.setSlotCapabilities('battfirst1', setData[20], setData[21], setData[22]);
+            this.setSlotCapabilities('battfirst2', setData[23], setData[24], setData[25]);
+            this.setSlotCapabilities('battfirst3', setData[26], setData[27], setData[28]);
             break;
           }
           case 'timesync': {
@@ -904,7 +930,7 @@ class MyGrowattBattery extends Growatt {
           const setData: number[] = [(hourstart << 8) + minstart, (hourstop << 8) + minstop, active];
           const res = await client.writeMultipleRegisters(startRegister, setData);
           this.log(type, res);
-          await this.setCapabilityValue(type, this.getSlotCapabilityValue(setData[0], setData[1], setData[2]));
+          this.setSlotCapabilities(type, setData[0], setData[1], setData[2]);
         }
 
         this.log('disconnect');

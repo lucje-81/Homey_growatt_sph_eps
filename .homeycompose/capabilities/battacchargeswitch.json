@@ -6,8 +6,8 @@
     "de": "Netzladung der Batterie"
   },
   "getable": true,
-  "setable": false,
-  "uiComponent": "sensor",
+  "setable": true,
+  "uiComponent": "picker",
   "uiQuickAction": false,
   "icon": "/assets/onoff.svg",
   "values": [
@@ -21,14 +21,6 @@
     },
     {
       "id": "1",
-      "title": {
-        "en": "Enabled",
-        "nl": "Ingeschakeld",
-        "de": "Aktiviert"
-      }
-    },
-    {
-      "id": "100",
       "title": {
         "en": "Enabled",
         "nl": "Ingeschakeld",

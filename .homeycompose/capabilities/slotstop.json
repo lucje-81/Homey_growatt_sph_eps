@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Time slot end",
+    "nl": "Tijdslot einde"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "uiQuickAction": false,
+  "icon": "/assets/clock.svg",
+  "units": {
+    "en": "h",
+    "nl": "u"
+  },
+  "decimals": 2,
+  "min": 0,
+  "max": 24,
+  "step": 0.25
+}

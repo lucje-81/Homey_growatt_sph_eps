@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "growatt.sph.eps",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "compatibility": ">=12.13.0",
   "sdk": 3,
   "brandColor": "#f5a623",
@@ -1945,7 +1945,25 @@
         "measure_current.eps_l2",
         "measure_current.eps_l3",
         "measure_power.ac_output",
-        "meter_power.pv_total"
+        "meter_power.pv_total",
+        "slotenabled.battfirst1",
+        "slotstart.battfirst1",
+        "slotstop.battfirst1",
+        "slotenabled.battfirst2",
+        "slotstart.battfirst2",
+        "slotstop.battfirst2",
+        "slotenabled.battfirst3",
+        "slotstart.battfirst3",
+        "slotstop.battfirst3",
+        "slotenabled.gridfirst1",
+        "slotstart.gridfirst1",
+        "slotstop.gridfirst1",
+        "slotenabled.gridfirst2",
+        "slotstart.gridfirst2",
+        "slotstop.gridfirst2",
+        "slotenabled.gridfirst3",
+        "slotstart.gridfirst3",
+        "slotstop.gridfirst3"
       ],
       "capabilitiesOptions": {
         "measure_power": {
@@ -2271,6 +2289,114 @@
             "en": "Total PV yield",
             "nl": "Totale PV-opbrengst"
           }
+        },
+        "slotenabled.battfirst1": {
+          "title": {
+            "en": "Battery First slot 1 enabled",
+            "nl": "Battery First slot 1 actief"
+          }
+        },
+        "slotstart.battfirst1": {
+          "title": {
+            "en": "Battery First slot 1 start",
+            "nl": "Battery First slot 1 begin"
+          }
+        },
+        "slotstop.battfirst1": {
+          "title": {
+            "en": "Battery First slot 1 end",
+            "nl": "Battery First slot 1 einde"
+          }
+        },
+        "slotenabled.battfirst2": {
+          "title": {
+            "en": "Battery First slot 2 enabled",
+            "nl": "Battery First slot 2 actief"
+          }
+        },
+        "slotstart.battfirst2": {
+          "title": {
+            "en": "Battery First slot 2 start",
+            "nl": "Battery First slot 2 begin"
+          }
+        },
+        "slotstop.battfirst2": {
+          "title": {
+            "en": "Battery First slot 2 end",
+            "nl": "Battery First slot 2 einde"
+          }
+        },
+        "slotenabled.battfirst3": {
+          "title": {
+            "en": "Battery First slot 3 enabled",
+            "nl": "Battery First slot 3 actief"
+          }
+        },
+        "slotstart.battfirst3": {
+          "title": {
+            "en": "Battery First slot 3 start",
+            "nl": "Battery First slot 3 begin"
+          }
+        },
+        "slotstop.battfirst3": {
+          "title": {
+            "en": "Battery First slot 3 end",
+            "nl": "Battery First slot 3 einde"
+          }
+        },
+        "slotenabled.gridfirst1": {
+          "title": {
+            "en": "Grid First slot 1 enabled",
+            "nl": "Grid First slot 1 actief"
+          }
+        },
+        "slotstart.gridfirst1": {
+          "title": {
+            "en": "Grid First slot 1 start",
+            "nl": "Grid First slot 1 begin"
+          }
+        },
+        "slotstop.gridfirst1": {
+          "title": {
+            "en": "Grid First slot 1 end",
+            "nl": "Grid First slot 1 einde"
+          }
+        },
+        "slotenabled.gridfirst2": {
+          "title": {
+            "en": "Grid First slot 2 enabled",
+            "nl": "Grid First slot 2 actief"
+          }
+        },
+        "slotstart.gridfirst2": {
+          "title": {
+            "en": "Grid First slot 2 start",
+            "nl": "Grid First slot 2 begin"
+          }
+        },
+        "slotstop.gridfirst2": {
+          "title": {
+            "en": "Grid First slot 2 end",
+            "nl": "Grid First slot 2 einde"
+          }
+        },
+        "slotenabled.gridfirst3": {
+          "title": {
+            "en": "Grid First slot 3 enabled",
+            "nl": "Grid First slot 3 actief"
+          }
+        },
+        "slotstart.gridfirst3": {
+          "title": {
+            "en": "Grid First slot 3 start",
+            "nl": "Grid First slot 3 begin"
+          }
+        },
+        "slotstop.gridfirst3": {
+          "title": {
+            "en": "Grid First slot 3 end",
+            "nl": "Grid First slot 3 einde"
+          }
         }
       },
       "platforms": [
@@ -2427,8 +2553,8 @@
         "de": "Netzladung der Batterie"
       },
       "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
+      "setable": true,
+      "uiComponent": "picker",
       "uiQuickAction": false,
       "icon": "/assets/onoff.svg",
       "values": [
@@ -2442,14 +2568,6 @@
         },
         {
           "id": "1",
-          "title": {
-            "en": "Enabled",
-            "nl": "Ingeschakeld",
-            "de": "Aktiviert"
-          }
-        },
-        {
-          "id": "100",
           "title": {
             "en": "Enabled",
             "nl": "Ingeschakeld",
@@ -2692,24 +2810,27 @@
       "type": "enum",
       "title": {
         "en": "Set export limit",
-        "de": "Exportbeschränkung"
+        "de": "Exportbeschränkung",
+        "nl": "Exportlimiet"
       },
       "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "uiQuickAction": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "uiQuickAction": false,
       "icon": "/assets/onoff.svg",
       "values": [
         {
           "id": "0",
           "title": {
-            "en": "Disabled"
+            "en": "Disabled",
+            "nl": "Uitgeschakeld"
           }
         },
         {
           "id": "1",
           "title": {
-            "en": "Enabled"
+            "en": "Enabled",
+            "nl": "Ingeschakeld"
           }
         }
       ]
@@ -3067,11 +3188,12 @@
       "type": "enum",
       "title": {
         "en": "Priority",
-        "de": "Priorität"
+        "de": "Priorität",
+        "nl": "Prioriteit"
       },
       "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
+      "setable": true,
+      "uiComponent": "picker",
       "uiQuickAction": false,
       "icon": "/assets/priority.svg",
       "values": [
@@ -3079,21 +3201,24 @@
           "id": "0",
           "title": {
             "en": "Load First",
-            "de": "Last zuerst"
+            "de": "Last zuerst",
+            "nl": "Load First"
           }
         },
         {
           "id": "1",
           "title": {
             "en": "Battery First",
-            "de": "Batterie zuerst"
+            "de": "Batterie zuerst",
+            "nl": "Battery First"
           }
         },
         {
           "id": "2",
           "title": {
             "en": "Grid First",
-            "de": "Netz zuerst"
+            "de": "Netz zuerst",
+            "nl": "Grid First"
           }
         }
       ]
@@ -3116,6 +3241,58 @@
       "decimals": 0,
       "min": 0,
       "max": 100
+    },
+    "slotenabled": {
+      "type": "boolean",
+      "title": {
+        "en": "Time slot enabled",
+        "nl": "Tijdslot actief"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "uiQuickAction": false,
+      "icon": "/assets/clock.svg"
+    },
+    "slotstart": {
+      "type": "number",
+      "title": {
+        "en": "Time slot start",
+        "nl": "Tijdslot begin"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "slider",
+      "uiQuickAction": false,
+      "icon": "/assets/clock.svg",
+      "units": {
+        "en": "h",
+        "nl": "u"
+      },
+      "decimals": 2,
+      "min": 0,
+      "max": 24,
+      "step": 0.25
+    },
+    "slotstop": {
+      "type": "number",
+      "title": {
+        "en": "Time slot end",
+        "nl": "Tijdslot einde"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "slider",
+      "uiQuickAction": false,
+      "icon": "/assets/clock.svg",
+      "units": {
+        "en": "h",
+        "nl": "u"
+      },
+      "decimals": 2,
+      "min": 0,
+      "max": 24,
+      "step": 0.25
     }
   }
 }

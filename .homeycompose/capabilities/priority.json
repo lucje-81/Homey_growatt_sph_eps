@@ -2,11 +2,12 @@
   "type": "enum",
   "title": {
     "en": "Priority",
-    "de": "Priorität"
+    "de": "Priorität",
+    "nl": "Prioriteit"
   },
   "getable": true,
-  "setable": false,
-  "uiComponent": "sensor",
+  "setable": true,
+  "uiComponent": "picker",
   "uiQuickAction": false,
   "icon": "/assets/priority.svg",
   "values": [
@@ -14,21 +15,24 @@
       "id": "0",
       "title": {
         "en": "Load First",
-        "de": "Last zuerst"
+        "de": "Last zuerst",
+        "nl": "Load First"
       }
     },
     {
       "id": "1",
       "title": {
         "en": "Battery First",
-        "de": "Batterie zuerst"
+        "de": "Batterie zuerst",
+        "nl": "Battery First"
       }
     },
     {
       "id": "2",
       "title": {
         "en": "Grid First",
-        "de": "Netz zuerst"
+        "de": "Netz zuerst",
+        "nl": "Grid First"
       }
     }
   ]
