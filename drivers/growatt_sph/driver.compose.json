@@ -602,7 +602,7 @@
           "id": "pollinginterval",
           "type": "number",
           "value": 60,
-          "min": 10,
+          "min": 3,
           "label": {
             "en": "Polling interval"
           }

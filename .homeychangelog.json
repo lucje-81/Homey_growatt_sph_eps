@@ -1,4 +1,8 @@
 {
+  "1.8.1": {
+    "en": "Polling interval can be set down to 3 seconds",
+    "nl": "Polling-interval instelbaar vanaf 3 seconden"
+  },
   "1.8.0": {
     "en": "Priority mode, battery AC charging, export limit on/off and the six time slots (enabled, start, end) can be set directly from the device and dashboards",
     "nl": "Prioriteit, AC-laden van de batterij, exportlimiet aan/uit en de zes tijdsloten (actief, begin, einde) rechtstreeks instelbaar vanaf het toestel en dashboards"

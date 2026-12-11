@@ -60,6 +60,7 @@ class MyGrowattBattery extends Growatt {
   timer!: NodeJS.Timer;
   customRegisters: CustomRegister[] = [];
   polling = false;
+  pollStarted = 0;
   scanning = false;
   /**
    * onInit is called when the device is initialized.
@@ -1059,6 +1060,12 @@ class MyGrowattBattery extends Growatt {
       this.log('skip poll: register scan running');
       return;
     }
+    // A short polling interval must not stack polls: skip while the previous one is still running (at most 30 s)
+    if (this.polling && Date.now() - this.pollStarted < 30000) {
+      this.log('skip poll: previous poll still running');
+      return;
+    }
+    this.pollStarted = Date.now();
     this.log('pollInvertor');
     this.log(this.getSetting('address'));
 
