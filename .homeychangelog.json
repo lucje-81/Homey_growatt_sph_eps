@@ -1,4 +1,8 @@
 {
+  "1.7.0": {
+    "en": "Battery max/min SoC, charge/discharge rates and export limit can be set directly from the device and dashboards",
+    "nl": "Max/min SoC van de batterij, laad-/ontlaadsnelheid en exportlimiet rechtstreeks instelbaar vanaf het toestel en dashboards"
+  },
   "1.6.1": {
     "en": "Author details updated",
     "nl": "Auteursgegevens bijgewerkt"

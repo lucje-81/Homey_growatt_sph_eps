@@ -5,9 +5,9 @@
     "de": "Setze Exportbeschränkung"
   },
   "getable": true,
-  "setable": false,
-  "uiComponent": "sensor",
-  "uiQuickAction": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "uiQuickAction": false,
   "insights": true,
   "icon": "/assets/limit.svg",
   "units": {

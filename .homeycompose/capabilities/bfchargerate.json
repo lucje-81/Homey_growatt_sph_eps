@@ -6,9 +6,9 @@
     "de": "Batterie Zuerst Ladungsrate"
   },
   "getable": true,
-  "setable": false,
+  "setable": true,
   "insights": true,
-  "uiComponent": "sensor",
+  "uiComponent": "slider",
   "icon": "/assets/power_drawn.svg",
   "units": {
     "en": "%",

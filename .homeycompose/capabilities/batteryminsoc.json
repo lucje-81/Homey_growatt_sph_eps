@@ -5,9 +5,9 @@
     "de": "Minimaler Batteriestand"
   },
   "getable": true,
-  "setable": false,
+  "setable": true,
   "insights": true,
-  "uiComponent": "sensor",
+  "uiComponent": "slider",
   "icon": "/assets/battery.svg",
   "units": {
     "en": "%",
